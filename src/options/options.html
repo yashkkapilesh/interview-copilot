@@ -4,15 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Interview Copilot settings</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../shared/base.css">
 <link rel="stylesheet" href="options.css">
 </head>
 <body>
-<main>
-<h1>Interview Copilot settings</h1>
-<p class="lead">Everything runs in your browser. Audio or text leaves this device only when you pick a cloud transcription provider, and only to that provider.</p>
+<header class="band">
+  <div class="wrap">
+    <p class="kicker"><img src="../../icons/icon.svg" alt="" width="20" height="20"> Interview Copilot</p>
+    <h1>Settings</h1>
+    <p class="lead">Everything runs in your browser. Audio or text leaves this device only when you pick a cloud transcription provider, and only to that provider.</p>
+  </div>
+</header>
+<main class="wrap">
 
 <section>
-  <h2>Transcription</h2>
+  <div class="sec-head"><h2>Transcription</h2><p>How the call is turned into text. Demo, paste and no-key modes need no account.</p></div>
+  <div class="sec-body">
   <label class="field">Mode
     <select id="provider"></select>
   </label>
@@ -36,10 +44,12 @@
     <label class="field">Clip length, seconds (chunked)<input id="chunkSec" type="number" min="4" max="30"></label>
   </div>
   <label class="check"><input type="checkbox" id="webSpeechOnDevice"> No-key mode: ask Chrome for on-device recognition when available</label>
+</div>
 </section>
 
 <section>
-  <h2>API keys (bring your own)</h2>
+  <div class="sec-head"><h2>API keys</h2><p>Bring your own. Keys go only to the provider they belong to.</p></div>
+  <div class="sec-body">
   <div class="warn">
     <strong>Keys are stored by Chrome, not encrypted by this extension.</strong>
     Session-only storage keeps them in memory until the browser closes. "Remember" writes them to your Chrome profile on disk.
@@ -52,10 +62,12 @@
   <label class="field">OpenAI API key<input id="openaiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-..."></label>
   <label class="field">Deepgram API key<input id="deepgramKey" type="password" autocomplete="off" spellcheck="false"></label>
   <div class="row"><button type="button" id="clearKeys">Delete stored keys</button></div>
+</div>
 </section>
 
 <section>
-  <h2>Coverage checklist</h2>
+  <div class="sec-head"><h2>Coverage checklist</h2><p>The topics the heatmap tracks, and when to remind you.</p></div>
+  <div class="sec-body">
   <label class="field">Template
     <select id="template"></select>
   </label>
@@ -68,10 +80,12 @@
     <label class="field">"You haven't covered X" after (minutes)<input id="coverageReminderMin" type="number" min="1" max="120"></label>
     <label class="field">Planned length (minutes, 0 = none)<input id="plannedDurationMin" type="number" min="0" max="240"></label>
   </div>
+</div>
 </section>
 
 <section>
-  <h2>Nudges</h2>
+  <div class="sec-head"><h2>Nudges</h2><p>How often the panel may interrupt you.</p></div>
+  <div class="sec-body">
   <label class="field">How chatty
     <select id="quietness">
       <option value="quiet">Quiet: at most 2 nudges per 5 minutes</option>
@@ -83,22 +97,28 @@
     <label class="field">Talk-ratio warning above (%)<input id="talkRatioMaxPct" type="number" min="20" max="90"></label>
     <label class="field">Demo replay speed (x)<input id="demoSpeed" type="number" min="1" max="200"></label>
   </div>
+</div>
 </section>
 
 <div class="actions">
-  <button type="button" id="save" class="primary">Save settings</button>
-  <span id="saved" class="muted" role="status"></span>
+  <div class="actions-in">
+    <button type="button" id="save" class="primary">Save settings</button>
+    <span id="saved" class="muted" role="status"></span>
+  </div>
 </div>
 
 <section>
-  <h2>What goes where</h2>
-  <table>
+  <div class="sec-head"><h2>What goes where</h2><p>Every mode, and exactly what it sends.</p></div>
+  <div class="sec-body">
+  <div class="scroll"><table>
     <thead><tr><th>Mode</th><th>What is sent, and to whom</th></tr></thead>
     <tbody id="privacyTable"></tbody>
-  </table>
+  </table></div>
   <p class="note">The nudge engine, coverage checklist, summary and exports always run locally. No analytics, no telemetry, no remote code.</p>
+</div>
 </section>
 </main>
+<footer class="wrap foot"><p class="lockup"><b>interview-copilot</b><span>Part of the PM tools family</span><span>github.com/yashkkapilesh/interview-copilot</span></p></footer>
 <script type="module" src="options.js"></script>
 </body>
 </html>

@@ -1,23 +1,26 @@
 # interview-copilot
 
-**A quiet co-pilot for live customer and stakeholder interviews.** A Chrome side panel for PMs and BAs that listens to your Google Meet, Zoom (web) or Teams (web) call and quietly suggests *"ask why"*, *"you haven't covered pricing"*, *"that was leading"*. After the call you get a **coverage heatmap** you can export as HTML, SVG, Markdown or JSON.
+A Chrome side panel for PMs and BAs running customer and stakeholder interviews: it listens to your Meet, Zoom (web) or Teams (web) call, nudges you sparingly ("ask why", "you haven't covered pricing", "that was leading") and leaves you a coverage heatmap of what you covered and when. An offline CLI applies the same rules to saved transcripts.
+
+[![Share card: Decision process never came up, interview score 36 of 100, with the coverage heatmap](examples/output/discovery-interview.card.svg)](examples/output/discovery-interview.report.html)
 
 [![CI](https://github.com/yashkkapilesh/interview-copilot/actions/workflows/ci.yml/badge.svg)](https://github.com/yashkkapilesh/interview-copilot/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-4338ca)
+![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-3d1fd6)
 ![No runtime deps](https://img.shields.io/badge/runtime%20deps-0-success)
 
 ## What's New
 
 - **v0.1.0 (2026-12-05)**: first release. Chrome MV3 side panel with live nudges, coverage checklist with four templates, post-call coverage heatmap and exports, five transcription modes (OpenAI chunked, OpenAI Realtime, Deepgram, no-key browser speech, paste/import) plus a keyless demo, and an offline CLI and agent skill that apply the same rules to saved transcripts.
 
-<!-- Demo GIF: record with `vhs docs/demo.tape` (CLI) or any screen recorder (extension demo mode), save as docs/demo.gif -->
-![demo](docs/demo.gif)
-
-| Live nudges (demo mode) | Post-call summary |
+| During the call (demo mode) | After the call |
 |---|---|
-| ![Live side panel](docs/screenshot-live.png) | ![Summary with coverage heatmap](docs/screenshot-summary.png) |
+| ![Side panel during a call: one nudge, the talk split and the live coverage heatmap](docs/screenshot-live.png) | ![Side panel summary: the finding, key figures and the coverage heatmap](docs/screenshot-summary.png) |
+
+The exported HTML report ([open the example](examples/output/discovery-interview.report.html)):
+
+![HTML report: the finding on an indigo band, key figures, and the coverage heatmap](docs/report.png)
 
 ## Why
 
@@ -34,7 +37,7 @@ git clone https://github.com/yashkkapilesh/interview-copilot.git
 1. Open `chrome://extensions`, switch on **Developer mode** (top right).
 2. Click **Load unpacked** and pick the `interview-copilot` folder (the one with `manifest.json`).
 3. Pin **Interview Copilot** and click its icon. The side panel opens.
-4. Keyless demo: choose **Demo: replay a bundled sample interview** and press **Start demo**. Nudges, the talk-ratio gauge and coverage chips update live, then the summary and heatmap appear.
+4. Keyless demo: choose **Demo: replay a bundled sample interview** and press **Start demo**. The current nudge, the you-versus-them talk split and a live coverage heatmap update as the replay runs, then the summary appears.
 
 For a real call: open the meeting tab, click the toolbar icon **on that tab** (Chrome requires this before tab capture), pick a mode, tick the consent box, press **Start listening**. Add keys and grant the microphone once in **Settings**.
 
@@ -57,35 +60,42 @@ npm test && npm run lint
 
 ## Sample output
 
-Real output of `npx interview-copilot --demo` (trimmed):
+Real output of `npx interview-copilot --demo` (trimmed; on a terminal the score and heatmap are in colour, `NO_COLOR=1` turns that off):
 
 ```text
-interview-copilot: Demo: customer discovery interview (sample-interview.txt)
-Score 36/100 (Needs work) · talk ratio 35% (target < 30%) · coverage 88% · 19:12
-Detected: 1 leading · 3 pitching · 3 hypothetical · 5 closed · 3 stacked · 0 monologue · 5 missed follow-up
-Follow-ups: 5 asked, 5 missed · live nudges that would have been shown: 12
+interview-copilot  Demo: customer discovery interview  sample-interview.txt
 
-Moments to revisit
-  [01:17] MISSED FOLLOW-UP  "Honestly, it's a nightmare."
-             -> Go back to it: "You mentioned nightmare. What happened the last time?"
-  [02:01] LEADING           "Don't you find matching six thousand invoices by hand incredibly frustrating?"
-             -> Try "How do you feel about…?" or "Walk me through…" so the answer is theirs, not yours.
-  [04:47] PITCHING          "Would you use something like that?"
-             -> Ask about the last time they hit the problem, not about your solution.
-  [08:08] HYPOTHETICAL      "In the future, how likely would you be to switch to a new tool mid-year?"
-             -> People are bad at predicting. Ask "When did that last happen? What did you do?"
+Decision process never came up
+Score 36/100 needs work
+  talked         35%  (target < 30%)
+  covered        7/8  topics
+  follow-ups    5/10  signals
+  length       19:12  48 questions
+
+Coverage over time  keyword hits per 4-min block
+                        0-4   4-8   8-12  12-16 16-20   hits
+  Current workflow      █████ ░░░░░ ·     ·     ·          6
+  Pain points           ▒▒▒▒▒ ░░░░░ ▒▒▒▒▒ ·     ·          5
+  Current workaround    ▒▒▒▒▒ ▒▒▒▒▒ ·     ░░░░░ ░░░░░      6
+  Last time it happened ▒▒▒▒▒ ▒▒▒▒▒ ·     ·     ·          4
+  Frequency & impact    ░░░░░ ░░░░░ ░░░░░ ·     ·          3
+  Alternatives tried    ·     █████ ▒▒▒▒▒ ░░░░░ ·          8
+  Pricing & budget      ·     ·     ·     ·     █████      5
+  Decision process      never came up                      0
+  · none  ░ ▒ ▓ █ fewer to more
+
+Moments to revisit  20 flagged, 12 would have been nudged live
+  Neutrality (4)
+  02:01  leading: "Don't you find matching six thousand invoices by hand…"
+         Try "How do you feel about…?" or "Walk me through…" so the answer is
+         theirs, not yours.
+  04:47  pitching: "Would you use something like that?"
+         Ask about the last time they hit the problem, not about your solution.
+  05:16  pitching: "And would you recommend it to other AP teams?"
+         Ask about the last time they hit the problem, not about your solution.
+  10:09  pitching: "What do you think of our concept?"
+         Ask about the last time they hit the problem, not about your solution.
   ...
-
-Coverage heatmap (keyword hits per 4-min segment)
-                                    0-4m   4-8m  8-12m 12-16m 16-20m
-  Current workflow                   ███    ···    ...    ...    ...
-  Pain points                        ░░░    ···    ░░░    ...    ...
-  Current workaround                 ░░░    ░░░    ...    ···    ···
-  Last time it happened              ░░░    ░░░    ...    ...    ...
-  Frequency & impact                 ···    ···    ···    ...    ...
-  Alternatives tried                 ...    ███    ░░░    ···    ...
-  Pricing & budget                   ...    ...    ...    ...    ███
-  Decision process (MISSED)          ...    ...    ...    ...    ...
 ```
 
 Generated reports for four example interviews (discovery, stakeholder VTT, redacted churn JSON, usability test with custom topics) are in [`examples/output/`](examples/output/): self-contained HTML, heatmap SVG, share card SVG, Markdown and JSON.
@@ -218,7 +228,9 @@ src/sidepanel/           live UI and summary/export
 src/options/             settings, keys, permissions
 src/lib/engine/          nudge engine, rules, coverage, templates, rate limiter (pure, tested)
 src/lib/providers/       transcription providers (pure helpers + injected network)
-src/lib/report/          summary, score, heatmap, HTML/SVG/MD/JSON exporters
+src/lib/report/          summary, score, heatmap, HTML/SVG/MD/JSON exporters, design tokens
+src/shared/              DOM helpers, storage, shared panel/settings stylesheet
+src/assets/fonts/        Schibsted Grotesk and JetBrains Mono (WOFF2, OFL)
 bin/                     offline CLI
 scripts/                 lint, icons (pure-Node PNG encoder), store zip, examples
 ```
@@ -235,7 +247,7 @@ Ideas and rule proposals welcome: open an issue with the **New rule** template.
 
 ## Contributing
 
-PRs are welcome, especially new rules, templates, transcript formats and providers. See [CONTRIBUTING.md](CONTRIBUTING.md). Run `npm run lint && npm test` before you push.
+PRs are welcome, especially new rules, templates, transcript formats and providers. See [CONTRIBUTING.md](CONTRIBUTING.md). Run `npm run lint && npm test` before you push. To record a terminal demo, run `vhs docs/demo.tape`.
 
 ## Part of the PM tools family
 
@@ -257,3 +269,5 @@ If Interview Copilot helped your next interview, a star helps other PMs find it.
 ## License
 
 [MIT](LICENSE) © 2026 yashkkapilesh
+
+Bundled fonts: [Schibsted Grotesk](src/assets/fonts/OFL-SchibstedGrotesk.txt) and [JetBrains Mono](src/assets/fonts/OFL-JetBrainsMono.txt), both under the SIL Open Font License 1.1. They ship inside the extension and are embedded in exported HTML and SVG files, so reports look the same offline.

@@ -1,0 +1,101 @@
+/* Shared tokens and type for the side panel and the settings page.
+   Fonts ship inside the extension and load from 'self' (no network). */
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("../assets/fonts/schibsted-grotesk.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../assets/fonts/jetbrains-mono.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+[hidden] { display: none !important; }
+:root {
+  --paper: #ffffff; --ink: #111111; --ink2: #555555; --rule: #e4e4e4; --field: #8a8a8a;
+  --indigo: #3d1fd6; --indigo-hover: #3218b8; --indigo-press: #2a139c; --accent: #3d1fd6;
+  --tint: #f5f3fe; --red: #d7261e; --red-tint: #fdf1f0; --focus: #3d1fd6;
+  --l1: #e3defb; --l2: #b9adf5; --l3: #8d78ec; --l4: #6448e2; --l5: #3d1fd6;
+  --t1: #111111; --t2: #111111; --t3: #111111; --t4: #ffffff; --t5: #ffffff;
+  --sans: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #121212; --ink: #f2f2f2; --ink2: #adadad; --rule: #2e2e2e; --field: #6b6b6b;
+    --indigo: #3d1fd6; --indigo-hover: #4b2ef0; --indigo-press: #2a139c; --accent: #9c8cff;
+    --tint: #1b1830; --red: #ff6b5e; --red-tint: #2a1513; --focus: #9c8cff;
+    --l1: #2b2466; --l2: #3e2f9e; --l3: #5a43d6; --l4: #8571f0; --l5: #b7aaff;
+    --t1: #f2f2f2; --t2: #f2f2f2; --t3: #f2f2f2; --t4: #111111; --t5: #111111;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #121212; --ink: #f2f2f2; --ink2: #adadad; --rule: #2e2e2e; --field: #6b6b6b;
+  --indigo: #3d1fd6; --indigo-hover: #4b2ef0; --indigo-press: #2a139c; --accent: #9c8cff;
+  --tint: #1b1830; --red: #ff6b5e; --red-tint: #2a1513; --focus: #9c8cff;
+  --l1: #2b2466; --l2: #3e2f9e; --l3: #5a43d6; --l4: #8571f0; --l5: #b7aaff;
+  --t1: #f2f2f2; --t2: #f2f2f2; --t3: #f2f2f2; --t4: #111111; --t5: #111111;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.5 var(--sans); }
+code, .mono { font-family: var(--mono); font-size: 13px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* Controls */
+button {
+  font: inherit; font-weight: 600; min-height: 44px; padding: 0 16px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--ink); background: var(--paper); color: var(--ink);
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+button:hover { background: var(--tint); }
+button:active { background: var(--l1); }
+button:disabled { cursor: not-allowed; color: var(--ink2); border-color: var(--rule); background: var(--paper); }
+button.primary { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+button.primary:hover { background: var(--indigo-hover); border-color: var(--indigo-hover); }
+button.primary:active { background: var(--indigo-press); border-color: var(--indigo-press); }
+button.primary:disabled { background: var(--rule); border-color: var(--rule); color: var(--ink2); }
+.field { display: block; margin: 16px 0 0; font-size: 13px; font-weight: 600; color: var(--ink); }
+.field select, .field input, .field textarea {
+  display: block; width: 100%; margin-top: 6px; min-height: 44px; padding: 10px 12px;
+  border: 1px solid var(--field); border-radius: 6px; font: 400 16px/1.4 var(--sans);
+  background: var(--paper); color: var(--ink);
+}
+.field textarea { font-family: var(--mono); font-size: 14px; line-height: 1.5; resize: vertical; }
+.field select:hover, .field input:hover, .field textarea:hover { border-color: var(--ink); }
+.check { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; padding: 10px 0; font-size: 15px; cursor: pointer; }
+.check input, .radios input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--indigo); flex: none; }
+.hint { color: var(--ink2); font-size: 13px; margin: 6px 0 0; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+/* Coverage heatmap (same look as the exported report) */
+.heat-wrap { overflow-x: auto; }
+.heat { border-collapse: separate; border-spacing: 3px; width: calc(100% + 6px); margin: 0 -3px; table-layout: fixed; }
+.heat th { font-weight: 400; font-size: 13px; color: var(--ink2); text-align: center; padding: 0 0 2px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.heat th.topic { text-align: left; width: 42%; }
+.heat th.num { width: 32px; text-align: right; }
+.heat tbody th { text-align: left; font-size: 14px; color: var(--ink); padding-right: 8px; line-height: 1.2; white-space: normal; overflow-wrap: anywhere; }
+.heat td { height: 30px; border-radius: 2px; text-align: center; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.heat td.num { text-align: right; font-weight: 400; font-size: 14px; color: var(--ink); }
+.heat .c.l0 { box-shadow: inset 0 0 0 1px var(--rule); }
+.l1 { background: var(--l1); color: var(--t1); } .l2 { background: var(--l2); color: var(--t2); }
+.l3 { background: var(--l3); color: var(--t3); } .l4 { background: var(--l4); color: var(--t4); }
+.l5 { background: var(--l5); color: var(--t5); }
+.heat .pending th { color: var(--ink2); }
+.heat .miss th { color: var(--red); font-weight: 700; }
+.heat td.gap { text-align: left; padding: 0 10px; color: var(--red); font-weight: 700; font-size: 13px; outline: 1.5px dashed var(--red); outline-offset: -2px; }
+
+/* Talk split bar: you vs them */
+.talk-head { display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+.talk-bar { position: relative; height: 12px; background: var(--l1); }
+.talk-bar .you { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--indigo); transition: width 0.4s ease; }
+.talk-bar .target { position: absolute; top: -5px; bottom: -5px; width: 2px; margin-left: -1px; background: var(--ink); left: 30%; }
+.talk-note { font-size: 13px; color: var(--ink2); margin-top: 8px; }
+.talk-note.over { color: var(--red); font-weight: 600; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

@@ -20,6 +20,27 @@ import { MAX_INPUT_CHARS } from '../src/lib/util/text.js';
 
 export const VERSION = '0.1.0';
 export const SAMPLE_PATH = fileURLToPath(new URL('../src/data/sample-interview.txt', import.meta.url));
+const FONT_DIR = fileURLToPath(new URL('../src/assets/fonts/', import.meta.url));
+
+/** @type {{ sans?: string, mono?: string } | undefined} */
+let fontCache;
+/**
+ * Bundled WOFF2 fonts as base64, embedded in HTML and SVG exports so they
+ * render the same everywhere without any network request.
+ */
+export function loadFonts() {
+  if (fontCache) return fontCache;
+  /** @param {string} name */
+  const read = (name) => {
+    try {
+      return readFileSync(join(FONT_DIR, name)).toString('base64');
+    } catch {
+      return undefined;
+    }
+  };
+  fontCache = { sans: read('schibsted-grotesk.woff2'), mono: read('jetbrains-mono.woff2') };
+  return fontCache;
+}
 
 const HELP = `interview-copilot ${VERSION}
 Score a customer or stakeholder interview transcript with deterministic rules:
@@ -54,13 +75,15 @@ Options:
   -v, --version                  Show version
 
 Exit codes: 0 ok, 1 usage or input error, 2 gate failed (--fail-under / --max-warnings).
-Privacy: runs fully offline. Nothing is sent anywhere.`;
+Privacy: runs fully offline. Nothing is sent anywhere.
+Colour: the text report uses colour on a terminal; set NO_COLOR=1 to turn it off.`;
 
 /**
  * @typedef {Object} CliIo
  * @property {(s: string) => void} out
  * @property {(s: string) => void} err
  * @property {() => string} [stdin]
+ * @property {boolean} [color]  ANSI colour in the text report (the bin sets it for a TTY without NO_COLOR)
  */
 
 /**
@@ -182,14 +205,15 @@ export function runCli(argv, io) {
       segments: intOpt(v.segments, 'segments'),
     });
     const include = Boolean(v['include-transcript']);
+    const color = Boolean(io.color);
     /** @type {Record<string, () => string>} */
     const render = {
       text: () => toText(summary),
       json: () => toJson(summary, { includeTranscript: include }),
       md: () => toMarkdown(summary, { includeTranscript: include }),
-      html: () => toHtml(summary, { includeTranscript: include }),
-      svg: () => heatmapSvg(summary) + '\n',
-      card: () => shareCardSvg(summary) + '\n',
+      html: () => toHtml(summary, { includeTranscript: include, fonts: loadFonts() }),
+      svg: () => heatmapSvg(summary, { fonts: loadFonts() }) + '\n',
+      card: () => shareCardSvg(summary, { fonts: loadFonts() }) + '\n',
     };
 
     if (v['out-dir']) {
@@ -204,13 +228,13 @@ export function runCli(argv, io) {
         [`${stem}.card.svg`]: render.card(),
       };
       for (const [name, content] of Object.entries(files)) writeFileSync(join(dir, name), content);
-      io.out(toText(summary));
+      io.out(toText(summary, { color }));
       io.out(`\nWrote ${Object.keys(files).length} files to ${v['out-dir']}\nBadge: ${badgeUrl(summary)}\n`);
     } else if (v.out) {
       writeFileSync(resolve(v.out), render[format]());
       io.out(`Wrote ${format} report to ${v.out} (score ${summary.score}/100)\n`);
     } else {
-      io.out(render[format]());
+      io.out(format === 'text' ? toText(summary, { color }) : render[format]());
     }
 
     const failUnder = intOpt(v['fail-under'], 'fail-under');
@@ -240,9 +264,11 @@ function isMain() {
   }
 }
 if (isMain()) {
+  const env = process.env;
   const code = runCli(process.argv.slice(2), {
     out: (s) => process.stdout.write(s),
     err: (s) => process.stderr.write(s),
+    color: Boolean(process.stdout.isTTY) && !('NO_COLOR' in env && env.NO_COLOR !== '') && env.TERM !== 'dumb',
   });
   process.exitCode = code;
 }

@@ -3,26 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Interview Copilot</title>
+<link rel="stylesheet" href="../shared/base.css">
 <link rel="stylesheet" href="sidepanel.css">
 </head>
 <body>
 <header class="top">
-  <div class="brand"><img src="../../icons/icon32.png" alt="" width="20" height="20"> Interview Copilot</div>
-  <div id="statusPill" class="pill idle" role="status" aria-live="polite"><span class="dot"></span><span id="statusText">Idle</span></div>
-  <button id="settingsBtn" class="icon-btn" type="button" title="Settings" aria-label="Open settings">Settings</button>
+  <img class="mark" src="../../icons/icon.svg" alt="" width="22" height="22">
+  <span class="brand">Interview Copilot</span>
+  <span id="statusPill" class="status idle" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="statusText">Ready</span></span>
+  <button id="settingsBtn" class="icon-btn" type="button" title="Settings" aria-label="Open settings">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+  </button>
 </header>
 
 <div id="errorBox" class="error" role="alert" hidden></div>
 
-<section id="setupView">
-  <div id="consentBanner" class="banner">
-    <strong>Tell participants you're recording and transcribing.</strong>
-    Ask for consent at the start of the call. Some places legally require everyone's consent.
-    <label class="check"><input type="checkbox" id="consentChk"> I've told everyone and they agreed</label>
+<section id="setupView" class="view" aria-labelledby="setupTitle">
+  <h1 id="setupTitle" class="view-title">Before the call</h1>
+  <p class="lead">Pick how to listen and what to cover. During the call, one nudge at a time appears here.</p>
+
+  <div id="consentBanner" class="consent">
+    <p class="consent-title">Tell everyone you are recording and transcribing</p>
+    <p class="consent-body">Ask for consent at the start of the call. Some places require everyone's consent by law.</p>
+    <label class="check"><input type="checkbox" id="consentChk"> <span>I've told everyone and they agreed</span></label>
   </div>
 
-  <label class="field">Mode
+  <label class="field">How to listen
     <select id="modeSel"></select>
   </label>
   <p id="modeInfo" class="hint"></p>
@@ -36,75 +44,90 @@
     <label class="field">Transcript (txt, VTT, SRT or JSON)
       <textarea id="pasteText" rows="8" placeholder="Priya: How do you handle month-end today?&#10;Marcus: Honestly, it's a nightmare..."></textarea>
     </label>
-    <div class="row">
+    <label class="field file">Or choose a file
       <input type="file" id="fileInput" accept=".txt,.vtt,.srt,.json,text/plain,application/json">
-    </div>
+    </label>
     <label class="field">Interviewer name (optional)
-      <input type="text" id="interviewerName" placeholder="auto-detect">
+      <input type="text" id="interviewerName" placeholder="Detected automatically">
     </label>
   </div>
 
   <p id="platformHint" class="hint"></p>
-  <button id="startBtn" class="primary" type="button">Start</button>
+  <button id="startBtn" class="primary wide" type="button">Start</button>
 </section>
 
-<section id="liveView" hidden>
-  <div id="recIndicator" class="rec" hidden><span class="dot"></span><span id="recText">Recording</span></div>
+<section id="liveView" class="view" hidden aria-label="Live interview">
+  <p id="recIndicator" class="rec" hidden><span class="dot" aria-hidden="true"></span><span id="recText">Recording</span></p>
+  <p id="exampleNote" class="example" hidden></p>
 
   <div id="nudgeCard" class="nudge quiet" aria-live="polite">
-    <div id="nudgeMsg" class="msg">Listening quietly. Nudges appear here.</div>
-    <div id="nudgeTip" class="tip"></div>
+    <p id="nudgeKind" class="nudge-kind">Listening</p>
+    <p id="nudgeMsg" class="msg">Nothing to flag yet.</p>
+    <p id="nudgeTip" class="tip">Nudges appear here, one at a time, only when they matter.</p>
   </div>
 
-  <div class="meter">
-    <div class="meter-head"><span>You're talking</span><span id="ratioText">0%</span></div>
-    <div class="gauge" aria-hidden="true"><div class="gauge-good"></div><div class="gauge-max" id="gaugeMax"></div><div id="gaugeFill" class="gauge-fill"></div></div>
+  <div class="block">
+    <div class="talk-head"><span><b>You <span id="ratioText">0%</span></b></span><span>Them <span id="themText">0%</span></span></div>
+    <div class="talk-bar" aria-hidden="true"><span id="gaugeFill" class="you"></span><span id="gaugeMax" class="target"></span></div>
+    <p id="talkNote" class="talk-note">Target: you under 30%</p>
   </div>
 
-  <div class="meter">
-    <div class="meter-head"><span>Coverage</span><span id="coverageText">0%</span></div>
-    <ul id="coverageChips" class="chips"></ul>
+  <div class="block">
+    <div class="block-head"><h2>Coverage</h2><span id="coverageText" class="block-meta">0 of 0 topics</span></div>
+    <div id="liveHeat" class="heat-wrap"></div>
   </div>
 
   <div id="speakerToggle" class="speaker" hidden>
-    <span>Who's speaking?</span>
-    <button id="meBtn" type="button" class="seg active">Me (M)</button>
-    <button id="themBtn" type="button" class="seg">Them (T)</button>
+    <span>Who is speaking?</span>
+    <div class="segs" role="group" aria-label="Who is speaking">
+      <button id="meBtn" type="button" class="seg active" aria-pressed="true">Me <kbd>M</kbd></button>
+      <button id="themBtn" type="button" class="seg" aria-pressed="false">Them <kbd>T</kbd></button>
+    </div>
   </div>
 
-  <div class="meta"><span>Elapsed <b id="elapsed">00:00</b></span><span><b id="nudgeCount">0</b> nudges</span></div>
+  <p class="meta"><span>Elapsed <b id="elapsed">00:00</b></span><span><b id="nudgeCount">0</b> nudges shown</span></p>
 
   <details><summary>Nudge history</summary><ol id="nudgeLog" class="log"></ol></details>
   <details><summary>Live transcript</summary><ol id="transcriptList" class="log transcript"></ol></details>
 
-  <button id="stopBtn" class="danger" type="button">Stop and summarise</button>
+  <button id="stopBtn" class="wide" type="button">Stop and summarise</button>
 </section>
 
-<section id="summaryView" hidden>
-  <h2 id="sumTitle">Summary</h2>
-  <div class="kpis">
-    <div class="kpi"><b id="sumScore">0</b><span id="sumBand">score</span></div>
-    <div class="kpi"><b id="sumRatio">0%</b><span>you talked</span></div>
-    <div class="kpi"><b id="sumCoverage">0%</b><span>covered</span></div>
-    <div class="kpi"><b id="sumFollow">0/0</b><span>follow-ups</span></div>
+<section id="summaryView" class="view" hidden aria-labelledby="sumFinding">
+  <p id="sumTitle" class="eyebrow">Summary</p>
+  <h1 id="sumFinding" class="finding"></h1>
+  <p id="sumContext" class="lead"></p>
+  <dl id="sumFigs" class="figs"></dl>
+
+  <div class="block">
+    <div class="block-head"><h2>Coverage over time</h2><span id="sumHeatMeta" class="block-meta"></span></div>
+    <div id="heatmapBox" class="heat-wrap"></div>
   </div>
-  <p id="sumCounts" class="hint"></p>
-  <h3>Coverage heatmap</h3>
-  <div id="heatmapBox" class="heatmap"></div>
-  <h3>Moments to revisit</h3>
-  <ol id="issuesList" class="log"></ol>
-  <h3>Export</h3>
-  <label class="check"><input type="checkbox" id="incTranscript"> Include the transcript</label>
-  <label class="check"><input type="checkbox" id="redactChk"> Redact emails and phone numbers</label>
-  <div class="row wrap">
-    <button type="button" data-export="html">HTML report</button>
-    <button type="button" data-export="svg">Heatmap SVG</button>
-    <button type="button" data-export="md">Markdown</button>
-    <button type="button" data-export="json">JSON</button>
-    <button type="button" data-export="card">Share card</button>
+  <div class="block">
+    <div class="talk-head"><span><b>You <span id="sumRatio">0%</span></b></span><span>Them <span id="sumThem">0%</span></span></div>
+    <div class="talk-bar" aria-hidden="true"><span id="sumYou" class="you"></span><span class="target"></span></div>
+    <p class="talk-note">Target: you under 30%</p>
   </div>
-  <p class="hint">Exports are generated on this device. Nothing is uploaded.</p>
-  <button id="newBtn" class="primary" type="button">New session</button>
+
+  <div class="block">
+    <h2>Moments to revisit</h2>
+    <div id="issuesList"></div>
+  </div>
+
+  <div class="block">
+    <h2>Export</h2>
+    <label class="check"><input type="checkbox" id="incTranscript"> <span>Include the transcript</span></label>
+    <label class="check"><input type="checkbox" id="redactChk"> <span>Redact emails and phone numbers</span></label>
+    <div class="exports">
+      <button type="button" data-export="html">HTML report</button>
+      <button type="button" data-export="card">Share card</button>
+      <button type="button" data-export="svg">Heatmap SVG</button>
+      <button type="button" data-export="md">Markdown</button>
+      <button type="button" data-export="json">JSON</button>
+    </div>
+    <p class="hint">Exports are made on this device. Nothing is uploaded.</p>
+  </div>
+  <button id="newBtn" class="primary wide" type="button">New session</button>
 </section>
 
 <script type="module" src="sidepanel.js"></script>

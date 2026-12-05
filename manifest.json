@@ -29,7 +29,7 @@
   "permissions": ["sidePanel", "tabCapture", "offscreen", "storage", "activeTab"],
   "optional_host_permissions": ["https://api.deepgram.com/*", "https://api.openai.com/*"],
   "content_security_policy": {
-    "extension_pages": "default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.openai.com wss://api.openai.com https://api.deepgram.com wss://api.deepgram.com"
+    "extension_pages": "default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.openai.com wss://api.openai.com https://api.deepgram.com wss://api.deepgram.com"
   },
   "commands": {
     "_execute_action": {

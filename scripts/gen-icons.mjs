@@ -11,14 +11,29 @@ import { join } from 'node:path';
 
 const OUT = fileURLToPath(new URL('../icons/', import.meta.url));
 
+/**
+ * The mark: a 4x3 coverage heatmap (topics down, time across) on the indigo
+ * field. Flat steps of the same ramp the reports use; the conversation moves
+ * through the topics, and one late cell is still empty.
+ */
+const INDIGO = [61, 31, 214];
+const LEVELS = { 3: [255, 255, 255], 2: [185, 173, 245], 1: [126, 104, 234], 0: [80, 52, 222] };
+const PATTERN = [
+  [3, 2, 0, 0],
+  [1, 3, 3, 1],
+  [0, 0, 2, 3],
+];
+const CW = 20;
+const CH = 24;
+const GAP = 5;
+const OX = (128 - (CW * 4 + GAP * 3)) / 2;
+const OY = (128 - (CH * 3 + GAP * 2)) / 2;
 /** Shapes on a 128x128 design grid, painted in order. */
 const SHAPES = [
-  { kind: 'rrect', x: 0, y: 0, w: 128, h: 128, r: 28, color: [67, 56, 202] },
-  { kind: 'rrect', x: 20, y: 24, w: 88, h: 66, r: 18, color: [255, 255, 255] },
-  { kind: 'tri', pts: [[34, 84], [60, 84], [30, 108]], color: [255, 255, 255] },
-  { kind: 'rrect', x: 38, y: 58, w: 12, h: 18, r: 3, color: [165, 180, 252] },
-  { kind: 'rrect', x: 58, y: 40, w: 12, h: 36, r: 3, color: [67, 56, 202] },
-  { kind: 'rrect', x: 78, y: 50, w: 12, h: 26, r: 3, color: [99, 102, 241] },
+  { kind: 'rrect', x: 0, y: 0, w: 128, h: 128, r: 26, color: INDIGO },
+  ...PATTERN.flatMap((row, ri) =>
+    row.map((lvl, ci) => ({ kind: 'rrect', x: OX + ci * (CW + GAP), y: OY + ri * (CH + GAP), w: CW, h: CH, r: 3, color: LEVELS[/** @type {0|1|2|3} */ (lvl)] })),
+  ),
 ];
 
 /**

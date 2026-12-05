@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- Redesigned every surface around the live coverage heatmap: side panel (one large nudge, talk split, live heatmap), settings page, HTML report (finding as the title, indigo band, heatmap table), heatmap SVG, a full-size 1200x630 share card (it used to render small inside an empty frame), extension icon and terminal output (aligned, NO_COLOR aware).
+- Bundled Schibsted Grotesk and JetBrains Mono (OFL); embedded in exported HTML and SVG.
+
 ## [0.1.0] - 2026-12-05
 
 ### Added

@@ -28,10 +28,17 @@ test('--help, --version and usage errors', () => {
 });
 
 test('--demo text output is deterministic', () => {
+  let colored = '';
   const a = run(['--demo']);
   assert.equal(a.code, 0);
   assert.match(a.out, /Score \d+\/100/);
-  assert.match(a.out, /Decision process \(MISSED\)/);
+  assert.match(a.out, /^Decision process never came up$/m);
+  assert.match(a.out, /Decision process\s+never came up/);
+  assert.ok(!a.out.includes('\x1b['), 'no colour unless asked');
+  assert.ok(a.out.split('\n').every((l) => [...l].length <= 80), 'fits 80 columns');
+  const c = runCli(['--demo'], { out: (s) => (colored += s), err: () => {}, color: true });
+  assert.equal(c, 0);
+  assert.match(colored, /\x1b\[1;38;5;63m36\/100\x1b\[0m/);
   assert.equal(run(['--demo']).out, a.out);
 });
 
@@ -67,6 +74,10 @@ test('custom topics, redaction and --out-dir', () => {
   assert.equal(readdirSync(outDir).length, 5);
   const html = readFileSync(join(outDir, 'demo.report.html'), 'utf8');
   assert.ok(!html.includes('<script'));
+  assert.match(html, /@font-face\{font-family:"Schibsted Grotesk";src:url\(data:font\/woff2;base64,[A-Za-z0-9+/=]{1000,}\)/, 'fonts embedded');
+  const card = readFileSync(join(outDir, 'demo.card.svg'), 'utf8');
+  assert.match(card, /^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" width="1200" height="630" viewBox="0 0 1200 630"/);
+  assert.ok(!card.includes('JetBrains'), 'card embeds only the sans');
 });
 
 test('the bin runs as a real process', () => {

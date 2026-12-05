@@ -37,6 +37,7 @@
     "bin/",
     "src/lib/",
     "src/data/",
+    "src/assets/fonts/",
     "skill/",
     "README.md",
     "LICENSE",

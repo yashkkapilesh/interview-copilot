@@ -7,8 +7,9 @@ import { InterviewEngine, analyzeTurns } from '../lib/engine/engine.js';
 import { TEMPLATES } from '../lib/engine/templates.js';
 import { KIND_LABELS } from '../lib/engine/rules.js';
 import { parseTranscript } from '../lib/transcript/parse.js';
-import { buildSummary } from '../lib/report/summary.js';
-import { toHtml, toMarkdown, toJson, heatmapSvg, shareCardSvg } from '../lib/report/export.js';
+import { buildSummary, buildHeatmap } from '../lib/report/summary.js';
+import { toHtml, toMarkdown, toJson, heatmapSvg, shareCardSvg, heatmapModel, keyFigures, MOMENT_GROUPS } from '../lib/report/export.js';
+import { finding, context } from '../lib/report/design.js';
 import { PROVIDERS, getProvider } from '../lib/providers/registry.js';
 import { createReplay } from '../lib/providers/demo.js';
 import { WebSpeechTranscriber, getSpeechRecognition } from '../lib/providers/webspeech.js';
@@ -16,7 +17,7 @@ import { engineOptionsFromSettings, resolveTopics, detectMeetingPlatform } from 
 import { redactTurns } from '../lib/util/redact.js';
 import { formatClock, MAX_INPUT_CHARS } from '../lib/util/text.js';
 import { loadSettings, saveSettings, getKey } from '../shared/storage.js';
-import { $, h, svgNode, download } from '../shared/dom.js';
+import { $, h, download, toBase64 } from '../shared/dom.js';
 
 /** @typedef {import('../lib/engine/engine.js').Detection} Detection */
 
@@ -44,6 +45,7 @@ function showError(msg) {
   const box = $('errorBox');
   box.textContent = msg;
   box.hidden = !msg;
+  if (msg) box.scrollIntoView({ block: 'center' });
 }
 
 /**
@@ -115,10 +117,50 @@ function updateStartEnabled() {
 function showNudge(d) {
   const card = $('nudgeCard');
   card.className = `nudge sev-${d.severity}`;
+  void card.offsetWidth; // restart the arrival animation
+  card.classList.add('fresh');
+  $('nudgeKind').replaceChildren(h('span', { text: KIND_LABELS[d.kind] || d.kind }), h('span', { cls: 'when', text: formatClock(d.at) }));
   $('nudgeMsg').textContent = d.message;
   $('nudgeTip').textContent = d.tip;
   const li = h('li', {}, [h('span', { cls: 'clock', text: formatClock(d.at) }), h('span', { cls: 'kind', text: KIND_LABELS[d.kind] || d.kind }), ` ${d.message}`]);
   $('nudgeLog').prepend(li);
+}
+
+/**
+ * Coverage heatmap as a DOM table (same model as the exported report).
+ * @param {ReturnType<typeof heatmapModel>} m
+ * @param {{ live?: boolean }} [opts]
+ * @returns {HTMLElement}
+ */
+function heatTable(m, opts = {}) {
+  const n = m.cols.length;
+  const head = h('tr', {}, [
+    h('th', { cls: 'topic', text: 'Topic', attrs: { scope: 'col' } }),
+    ...m.cols.map((c, i) => h('th', { text: opts.live && i === n - 1 ? 'now' : `${c.split('–')[0]}′`, attrs: { scope: 'col', title: `minutes ${c}` } })),
+    h('th', { cls: 'num', text: 'Hits', attrs: { scope: 'col' } }),
+  ]);
+  const rows = m.rows.map((r) => {
+    const missed = !r.covered && !opts.live;
+    const cells = missed
+      ? [h('td', { cls: 'gap', text: 'Never came up', attrs: { colspan: String(n) } })]
+      : r.cells.map((c, i) => h('td', { cls: `c l${c.level}`, text: c.v ? String(c.v) : '', attrs: { title: `${r.label}, minutes ${m.cols[i]}: ${c.v} hit${c.v === 1 ? '' : 's'}` } }));
+    return h('tr', { cls: missed ? 'miss' : r.covered ? '' : 'pending' }, [
+      h('th', { text: r.label, attrs: { scope: 'row' } }),
+      ...cells,
+      h('td', { cls: 'num', text: String(r.total) }),
+    ]);
+  });
+  const table = h('table', { cls: 'heat' }, [
+    h('caption', { cls: 'sr', text: `Keyword hits per topic in ${m.segMin}-minute blocks` }),
+    h('thead', {}, [head]),
+    h('tbody', {}, rows),
+  ]);
+  return table;
+}
+
+/** @param {ReturnType<InterviewEngine['snapshot']>} snap */
+function liveModel(snap) {
+  return heatmapModel(/** @type {any} */ ({ heatmap: buildHeatmap(snap, { segments: 5 }), coverage: snap.coverage, issues: [] }));
 }
 
 function renderLive() {
@@ -126,12 +168,18 @@ function renderLive() {
   const snap = engine.snapshot();
   const pct = Math.round(snap.talkRatio * 100);
   $('ratioText').textContent = `${pct}%`;
-  const fill = $('gaugeFill');
-  fill.style.width = `${Math.min(100, pct)}%`;
-  fill.className = `gauge-fill${pct > snap.talkRatioMax * 100 ? ' bad' : pct > snap.talkRatioTarget * 100 ? ' warn' : ''}`;
-  $('gaugeMax').style.left = `${Math.round(snap.talkRatioMax * 100)}%`;
-  $('coverageText').textContent = `${Math.round(snap.coveragePct * 100)}%`;
-  $('coverageChips').replaceChildren(...snap.coverage.map((c) => h('li', { cls: c.covered ? 'covered' : '', text: c.label, attrs: { title: c.keywords.join(', ') } })));
+  const anyWords = Object.values(snap.words).some((n) => n > 0);
+  $('themText').textContent = `${anyWords ? 100 - pct : 0}%`;
+  $('gaugeFill').style.width = `${Math.min(100, pct)}%`;
+  $('gaugeMax').style.left = `${Math.round(snap.talkRatioTarget * 100)}%`;
+  const max = Math.round(snap.talkRatioMax * 100);
+  const note = $('talkNote');
+  const over = pct > max;
+  note.className = `talk-note${over ? ' over' : ''}`;
+  note.textContent = over ? `You are above ${max}%. Let them talk.` : `Target: you under ${Math.round(snap.talkRatioTarget * 100)}%`;
+  const covered = snap.coverage.filter((c) => c.covered).length;
+  $('coverageText').textContent = `${covered} of ${snap.coverage.length} topics`;
+  $('liveHeat').replaceChildren(heatTable(liveModel(snap), { live: true }));
   $('elapsed').textContent = formatClock(snap.elapsedSec);
   $('nudgeCount').textContent = String(snap.nudges.length);
 }
@@ -181,9 +229,12 @@ function beginSession(mode) {
   $('transcriptList').replaceChildren();
   const card = $('nudgeCard');
   card.className = 'nudge quiet';
-  $('nudgeMsg').textContent = 'Listening quietly. Nudges appear here.';
-  $('nudgeTip').textContent = '';
+  $('nudgeKind').textContent = 'Listening';
+  $('nudgeMsg').textContent = 'Nothing to flag yet.';
+  $('nudgeTip').textContent = 'Nudges appear here, one at a time, only when they matter.';
   $('speakerToggle').hidden = mode !== 'webspeech';
+  $('exampleNote').hidden = mode !== 'demo';
+  $('exampleNote').textContent = `Example: a bundled discovery interview, replayed at ${settings.demoSpeed}x. Nothing leaves this browser.`;
   session.timer = setInterval(() => {
     if (engine) handleNudges(engine.tick(clockNow()));
   }, 1000);
@@ -195,7 +246,7 @@ async function startDemo() {
   const res = await fetch(chrome.runtime.getURL('src/data/sample-interview.txt'));
   const turns = parseTranscript(await res.text(), { interviewer: 'Priya' });
   beginSession('demo');
-  setStatus('demo', `Demo replay at ${settings.demoSpeed}x`);
+  setStatus('demo', 'Example');
   $('recIndicator').hidden = true;
   const s = /** @type {NonNullable<typeof session>} */ (session);
   s.maxClock = turns.length ? turns[turns.length - 1].end : 0;
@@ -233,7 +284,7 @@ async function startWebSpeech() {
     onError: showError,
   });
   await s.speech.start();
-  setStatus('recording', 'Listening (mic, browser speech)');
+  setStatus('recording', 'Listening');
   $('recIndicator').hidden = false;
   $('recText').textContent = 'Microphone is being transcribed by Chrome speech recognition';
 }
@@ -269,7 +320,7 @@ async function startCapture() {
   }
   const what = res.sources?.includes('mic') ? 'tab audio + your mic' : 'tab audio';
   const providerName = p.id === 'deepgram' ? 'Deepgram' : 'OpenAI';
-  setStatus('recording', `REC: ${what}`);
+  setStatus('recording', 'Recording');
   $('recIndicator').hidden = false;
   $('recText').textContent = `Recording ${what}, transcribing with ${providerName}`;
 }
@@ -285,7 +336,7 @@ function abortSession() {
   clearTimers();
   session = null;
   engine = null;
-  setStatus('idle', 'Idle');
+  setStatus('idle', 'Ready');
   showView('setup');
 }
 
@@ -313,34 +364,64 @@ function showSummary(snap, title) {
   lastSummary = buildSummary(snap, { title, generatedAt: date });
   const s = lastSummary;
   $('sumTitle').textContent = s.title;
-  $('sumScore').textContent = String(s.score);
-  $('sumBand').textContent = `score · ${s.band}`;
+  $('sumFinding').textContent = finding(s);
+  $('sumContext').textContent = context(s);
+  const figs = keyFigures(s).slice(0, 4);
+  $('sumFigs').replaceChildren(...figs.map((f, i) => h('div', { cls: i === 0 ? 'hero' : '' }, [h('dt', { text: f.label }), h('dd', { text: f.value })])));
+  const m = heatmapModel(s);
+  $('sumHeatMeta').textContent = `${m.segMin}-minute blocks`;
+  $('heatmapBox').replaceChildren(heatTable(m));
   $('sumRatio').textContent = `${s.talkRatioPct}%`;
-  $('sumCoverage').textContent = `${s.coveragePct}%`;
-  $('sumFollow').textContent = `${s.followUps.asked}/${s.followUps.asked + s.followUps.missed}`;
-  const kinds = ['leading', 'pitch', 'hypothetical', 'closed', 'stacked', 'monologue', 'missed-follow-up'];
-  $('sumCounts').textContent = `${kinds.map((k) => `${s.counts[k] || 0} ${(KIND_LABELS[k] || k).toLowerCase()}`).join(' · ')} · ${s.nudgesShown} live nudges · ${s.duration}`;
-  $('heatmapBox').replaceChildren(svgNode(heatmapSvg(s)));
+  $('sumThem').textContent = `${100 - s.talkRatioPct}%`;
+  $('sumYou').style.width = `${Math.min(100, s.talkRatioPct)}%`;
+  const groups = MOMENT_GROUPS.map((g) => ({ ...g, items: s.issues.filter((d) => g.kinds.includes(d.kind)) })).filter((g) => g.items.length);
   $('issuesList').replaceChildren(
-    ...(s.issues.length
-      ? s.issues.map((d) => h('li', {}, [h('span', { cls: 'clock', text: d.clock }), h('span', { cls: 'kind', text: d.label }), h('q', { text: d.quote }), h('div', { cls: 'hint', text: d.tip })]))
-      : [h('li', { text: 'No issues detected. Nice work.' })]),
+    ...(groups.length
+      ? groups.map((g, gi) =>
+          h('details', { cls: 'group', attrs: gi === 0 ? { open: '' } : {} }, [
+            h('summary', {}, [g.title, h('span', { cls: 'count', text: String(g.items.length) })]),
+            h('ol', { cls: 'moments' }, g.items.map((d) => h('li', {}, [
+              h('span', { cls: 'clock', text: d.clock }),
+              h('div', {}, [h('span', { cls: 'kind', text: d.label }), h('q', { text: d.quote }), h('p', { cls: 'fix', text: d.tip })]),
+            ]))),
+          ]))
+      : [h('p', { cls: 'empty', text: 'Nothing to revisit. No leading, pitching or hypothetical questions, and every signal got a follow-up.' })]),
   );
-  setStatus('done', 'Summary ready');
+  setStatus('done', 'Summary');
   showView('summary');
+  window.scrollTo(0, 0);
+}
+
+/** @type {{ sans?: string, mono?: string } | undefined} */
+let fontsB64;
+/** Bundled fonts as base64, embedded only in exported files. */
+async function exportFonts() {
+  if (fontsB64) return fontsB64;
+  /** @param {string} name */
+  const load = async (name) => {
+    try {
+      const res = await fetch(chrome.runtime.getURL(`src/assets/fonts/${name}`));
+      return toBase64(new Uint8Array(await res.arrayBuffer()));
+    } catch {
+      return undefined;
+    }
+  };
+  fontsB64 = { sans: await load('schibsted-grotesk.woff2'), mono: await load('jetbrains-mono.woff2') };
+  return fontsB64;
 }
 
 /** @param {string} kind */
-function exportAs(kind) {
+async function exportAs(kind) {
   if (!lastSummary) return;
+  const fonts = kind === 'html' || kind === 'svg' || kind === 'card' ? await exportFonts() : undefined;
   const include = /** @type {HTMLInputElement} */ ($('incTranscript')).checked;
   const redact = /** @type {HTMLInputElement} */ ($('redactChk')).checked;
   const s = redact ? { ...lastSummary, turns: redactTurns(/** @type {any} */ (lastTurns)) } : lastSummary;
   const stamp = new Date().toISOString().slice(0, 10);
   const base = `interview-${stamp}`;
-  if (kind === 'html') download(`${base}.html`, toHtml(s, { includeTranscript: include }), 'text/html');
-  else if (kind === 'svg') download(`${base}-heatmap.svg`, heatmapSvg(s), 'image/svg+xml');
-  else if (kind === 'card') download(`${base}-card.svg`, shareCardSvg(s), 'image/svg+xml');
+  if (kind === 'html') download(`${base}.html`, toHtml(s, { includeTranscript: include, fonts }), 'text/html');
+  else if (kind === 'svg') download(`${base}-heatmap.svg`, heatmapSvg(s, { fonts }), 'image/svg+xml');
+  else if (kind === 'card') download(`${base}-card.svg`, shareCardSvg(s, { fonts }), 'image/svg+xml');
   else if (kind === 'md') download(`${base}.md`, toMarkdown(s, { includeTranscript: include }), 'text/markdown');
   else if (kind === 'json') download(`${base}.json`, toJson(s, { includeTranscript: include }), 'application/json');
 }
@@ -369,6 +450,8 @@ function setSpeechRole(role) {
   speechRole = role;
   $('meBtn').classList.toggle('active', role === 'interviewer');
   $('themBtn').classList.toggle('active', role === 'participant');
+  $('meBtn').setAttribute('aria-pressed', String(role === 'interviewer'));
+  $('themBtn').setAttribute('aria-pressed', String(role === 'participant'));
 }
 
 chrome.runtime.onMessage.addListener((msg, sender) => {
@@ -401,7 +484,7 @@ async function init() {
   $('stopBtn').addEventListener('click', () => stopSession());
   $('newBtn').addEventListener('click', async () => {
     showError('');
-    setStatus('idle', 'Idle');
+    setStatus('idle', 'Ready');
     showView('setup');
     await refreshSetup();
   });
@@ -423,7 +506,9 @@ async function init() {
     /** @type {HTMLTextAreaElement} */ ($('pasteText')).value = await file.text();
   });
   for (const b of document.querySelectorAll('[data-export]')) {
-    b.addEventListener('click', () => exportAs(/** @type {HTMLElement} */ (b).dataset.export || 'html'));
+    b.addEventListener('click', () => {
+      exportAs(/** @type {HTMLElement} */ (b).dataset.export || 'html').catch((e) => showError(String(e?.message || e)));
+    });
   }
   chrome.storage.onChanged.addListener(async (changes, areaName) => {
     if (areaName === 'local' && changes.settings && !session) {

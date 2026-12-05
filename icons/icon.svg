@@ -1,9 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
 <title>Interview Copilot</title>
-  <rect x="0" y="0" width="128" height="128" rx="28" fill="#4338ca"/>
-  <rect x="20" y="24" width="88" height="66" rx="18" fill="#ffffff"/>
-  <polygon points="34,84 60,84 30,108" fill="#ffffff"/>
-  <rect x="38" y="58" width="12" height="18" rx="3" fill="#a5b4fc"/>
-  <rect x="58" y="40" width="12" height="36" rx="3" fill="#4338ca"/>
-  <rect x="78" y="50" width="12" height="26" rx="3" fill="#6366f1"/>
+  <rect x="0" y="0" width="128" height="128" rx="26" fill="#3d1fd6"/>
+  <rect x="16.5" y="23" width="20" height="24" rx="3" fill="#ffffff"/>
+  <rect x="41.5" y="23" width="20" height="24" rx="3" fill="#b9adf5"/>
+  <rect x="66.5" y="23" width="20" height="24" rx="3" fill="#5034de"/>
+  <rect x="91.5" y="23" width="20" height="24" rx="3" fill="#5034de"/>
+  <rect x="16.5" y="52" width="20" height="24" rx="3" fill="#7e68ea"/>
+  <rect x="41.5" y="52" width="20" height="24" rx="3" fill="#ffffff"/>
+  <rect x="66.5" y="52" width="20" height="24" rx="3" fill="#ffffff"/>
+  <rect x="91.5" y="52" width="20" height="24" rx="3" fill="#7e68ea"/>
+  <rect x="16.5" y="81" width="20" height="24" rx="3" fill="#5034de"/>
+  <rect x="41.5" y="81" width="20" height="24" rx="3" fill="#5034de"/>
+  <rect x="66.5" y="81" width="20" height="24" rx="3" fill="#b9adf5"/>
+  <rect x="91.5" y="81" width="20" height="24" rx="3" fill="#ffffff"/>
 </svg>

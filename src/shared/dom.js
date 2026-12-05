@@ -31,17 +31,6 @@ export function h(tag, opts = {}, children = []) {
 }
 
 /**
- * Parse an SVG string produced by our own (escaping) exporter into a node.
- * DOMParser never executes scripts, and our SVG contains none.
- * @param {string} svg
- * @returns {Node}
- */
-export function svgNode(svg) {
-  const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
-  return document.importNode(doc.documentElement, true);
-}
-
-/**
  * Trigger a download of generated content without the downloads permission.
  * @param {string} filename
  * @param {string} content
@@ -56,4 +45,15 @@ export function download(filename, content, mime) {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+
+/**
+ * Base64-encode bytes (used to embed the bundled fonts in exported files).
+ * @param {Uint8Array} bytes
+ * @returns {string}
+ */
+export function toBase64(bytes) {
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
 }

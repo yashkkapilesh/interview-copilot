@@ -18,7 +18,8 @@ While you talk it suggests, sparingly:
 - "That was leading", "That sounded like a pitch", "Hypothetical, ask about the past instead"
 - "Stacked questions, ask one at a time"
 - "You haven't covered pricing yet", based on your own checklist
-- A running talk-ratio gauge, so you notice when you are doing most of the talking
+- A you-versus-them talk split, so you notice when you are doing most of the talking
+- A live coverage heatmap of your checklist topics over time
 
 A rate limiter keeps it quiet: by default at most four nudges in five minutes.
 
