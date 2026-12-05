@@ -95,3 +95,5 @@ summary:hover { color: var(--accent); }
 
 .exports { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
 .exports button:first-child { grid-column: 1 / -1; }
+/* Quiet hierarchy for a narrow panel used during a conversation. */
+.view{padding:24px 20px 36px}.view-title{font-size:28px;letter-spacing:-.035em;font-weight:600}.lead{font-size:16px;line-height:1.65}.nudge{border-left:3px solid var(--accent);padding:2px 0 24px 16px;margin-top:8px}.nudge .msg{font-weight:600;font-size:28px;line-height:1.2;letter-spacing:-.025em}.nudge .tip{line-height:1.65}.consent{border-radius:0;border-left:3px solid var(--accent);padding:16px}.finding{font-weight:600;line-height:1.16;letter-spacing:-.03em}.field input,.field select,.field textarea{min-height:46px}.figs{gap:0 24px}.figs dd{font-weight:600;font-size:34px}.block{margin-top:30px}.block h2{font-weight:600}.heatmap-wrap{overflow:auto;scrollbar-width:thin}@media(prefers-reduced-motion:reduce){.status.recording .dot,.rec .dot,.nudge.fresh .msg{animation:none}}

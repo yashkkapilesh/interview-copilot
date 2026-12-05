@@ -1,3 +1,4 @@
+import { enhanceHtml } from './presentation.js';
 // @ts-check
 /**
  * Exporters: coverage heatmap SVG, share card SVG, self-contained HTML,
@@ -361,7 +362,7 @@ function talkBarHtml(s) {
  * @param {{ includeTranscript?: boolean, fonts?: Fonts }} [opts]
  * @returns {string}
  */
-export function toHtml(s, opts = {}) {
+function raw_toHtml(s, opts = {}) {
   const title = finding(s);
   const figures = keyFigures(s)
     .map((k) => `<div class="fig"><b>${esc(k.value)}</b><span>${esc(k.label)}</span></div>`)
@@ -702,3 +703,5 @@ export function toText(s, opts = {}) {
   L.push(`  ${String(s.score).padStart(5)}  ${bold('score')}`);
   return L.join('\n') + '\n';
 }
+
+export function toHtml(...args) { return enhanceHtml(raw_toHtml(...args)); }
