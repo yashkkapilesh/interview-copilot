@@ -1,0 +1,276 @@
+{
+  "tool": "interview-copilot",
+  "schema": 1,
+  "title": "Usability test with custom topics",
+  "source": "usability-session.txt",
+  "generatedAt": "",
+  "durationSec": 91,
+  "duration": "01:31",
+  "score": 84,
+  "band": "Solid",
+  "breakdown": [
+    {
+      "id": "talk-ratio",
+      "label": "Listening (talk ratio)",
+      "rule": "-1 per percentage point above 30%",
+      "penalty": 10,
+      "cap": 25
+    },
+    {
+      "id": "leading",
+      "label": "Neutrality: leading questions",
+      "rule": "-6 each",
+      "penalty": 6,
+      "cap": 24
+    },
+    {
+      "id": "pitch",
+      "label": "Neutrality: pitching",
+      "rule": "-6 each",
+      "penalty": 0,
+      "cap": 18
+    },
+    {
+      "id": "hypothetical",
+      "label": "Past focus: hypotheticals",
+      "rule": "-3 each",
+      "penalty": 0,
+      "cap": 12
+    },
+    {
+      "id": "stacked",
+      "label": "Craft: stacked questions",
+      "rule": "-2 each",
+      "penalty": 0,
+      "cap": 8
+    },
+    {
+      "id": "closed",
+      "label": "Craft: closed questions",
+      "rule": "-1 each beyond the first 3",
+      "penalty": 0,
+      "cap": 8
+    },
+    {
+      "id": "monologue",
+      "label": "Craft: long interviewer turns",
+      "rule": "-2 each",
+      "penalty": 0,
+      "cap": 6
+    },
+    {
+      "id": "missed-follow-up",
+      "label": "Follow-up depth: missed follow-ups",
+      "rule": "-4 each",
+      "penalty": 0,
+      "cap": 16
+    },
+    {
+      "id": "coverage",
+      "label": "Coverage: uncovered topics",
+      "rule": "-15 x share of topics not covered",
+      "penalty": 0,
+      "cap": 15
+    }
+  ],
+  "talkRatio": 0.4008810572687225,
+  "talkRatioPct": 40,
+  "words": {
+    "interviewer": 91,
+    "participant": 136
+  },
+  "questions": 7,
+  "counts": {
+    "pitch": 0,
+    "leading": 1,
+    "hypothetical": 0,
+    "closed": 0,
+    "stacked": 0,
+    "monologue": 0,
+    "ask-why": 0,
+    "missed-follow-up": 0,
+    "talk-ratio": 0,
+    "coverage": 0,
+    "wrap-up": 0
+  },
+  "nudgesShown": 1,
+  "detectionsTotal": 1,
+  "followUps": {
+    "asked": 0,
+    "missed": 0
+  },
+  "coverage": [
+    {
+      "id": "task-framing",
+      "label": "Task framing",
+      "keywords": [
+        "imagine you need",
+        "task",
+        "try"
+      ],
+      "covered": true,
+      "hits": 5,
+      "firstAt": 0
+    },
+    {
+      "id": "findability",
+      "label": "Findability",
+      "keywords": [
+        "where would you",
+        "look for",
+        "find",
+        "start"
+      ],
+      "covered": true,
+      "hits": 3,
+      "firstAt": 10.2
+    },
+    {
+      "id": "labels-and-terminology",
+      "label": "Labels and terminology",
+      "keywords": [
+        "called",
+        "label",
+        "wording",
+        "makes me think"
+      ],
+      "covered": true,
+      "hits": 4,
+      "firstAt": 25.4
+    },
+    {
+      "id": "expectations",
+      "label": "Expectations",
+      "keywords": [
+        "expect",
+        "expected",
+        "thought it would"
+      ],
+      "covered": true,
+      "hits": 4,
+      "firstAt": 22.2
+    },
+    {
+      "id": "confidence-and-risk",
+      "label": "Confidence and risk",
+      "keywords": [
+        "sure",
+        "scare",
+        "worried",
+        "confident"
+      ],
+      "covered": true,
+      "hits": 2,
+      "firstAt": 47.8
+    },
+    {
+      "id": "overall-ease",
+      "label": "Overall ease",
+      "keywords": [
+        "easy",
+        "difficult",
+        "overall",
+        "slowed"
+      ],
+      "covered": true,
+      "hits": 4,
+      "firstAt": 81.8
+    }
+  ],
+  "coveragePct": 100,
+  "heatmap": {
+    "segmentSec": 60,
+    "labels": [
+      "0-1m",
+      "1-2m"
+    ],
+    "rows": [
+      {
+        "id": "task-framing",
+        "label": "Task framing",
+        "covered": true,
+        "cells": [
+          4,
+          1
+        ]
+      },
+      {
+        "id": "findability",
+        "label": "Findability",
+        "covered": true,
+        "cells": [
+          3,
+          0
+        ]
+      },
+      {
+        "id": "labels-and-terminology",
+        "label": "Labels and terminology",
+        "covered": true,
+        "cells": [
+          3,
+          1
+        ]
+      },
+      {
+        "id": "expectations",
+        "label": "Expectations",
+        "covered": true,
+        "cells": [
+          3,
+          1
+        ]
+      },
+      {
+        "id": "confidence-and-risk",
+        "label": "Confidence and risk",
+        "covered": true,
+        "cells": [
+          1,
+          1
+        ]
+      },
+      {
+        "id": "overall-ease",
+        "label": "Overall ease",
+        "covered": true,
+        "cells": [
+          0,
+          4
+        ]
+      }
+    ],
+    "max": 4
+  },
+  "issues": [
+    {
+      "id": 1,
+      "kind": "leading",
+      "severity": "high",
+      "at": 74.2,
+      "turnIndex": 12,
+      "quote": "Isn't it pretty clear once you read the confirmation message?",
+      "message": "That was leading. Ask it neutrally.",
+      "tip": "Try \"How do you feel about…?\" or \"Walk me through…\" so the answer is theirs, not yours.",
+      "surfaced": true,
+      "label": "Leading",
+      "clock": "01:14"
+    }
+  ],
+  "nudges": [
+    {
+      "id": 1,
+      "kind": "leading",
+      "severity": "high",
+      "at": 74.2,
+      "turnIndex": 12,
+      "quote": "Isn't it pretty clear once you read the confirmation message?",
+      "message": "That was leading. Ask it neutrally.",
+      "tip": "Try \"How do you feel about…?\" or \"Walk me through…\" so the answer is theirs, not yours.",
+      "surfaced": true,
+      "label": "Leading",
+      "clock": "01:14"
+    }
+  ],
+  "badge": "https://img.shields.io/badge/interview%20score-84%2F100-blue"
+}

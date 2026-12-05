@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview Copilot</title>
+<link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="../../icons/icon32.png" alt="" width="20" height="20"> Interview Copilot</div>
+  <div id="statusPill" class="pill idle" role="status" aria-live="polite"><span class="dot"></span><span id="statusText">Idle</span></div>
+  <button id="settingsBtn" class="icon-btn" type="button" title="Settings" aria-label="Open settings">Settings</button>
+</header>
+
+<div id="errorBox" class="error" role="alert" hidden></div>
+
+<section id="setupView">
+  <div id="consentBanner" class="banner">
+    <strong>Tell participants you're recording and transcribing.</strong>
+    Ask for consent at the start of the call. Some places legally require everyone's consent.
+    <label class="check"><input type="checkbox" id="consentChk"> I've told everyone and they agreed</label>
+  </div>
+
+  <label class="field">Mode
+    <select id="modeSel"></select>
+  </label>
+  <p id="modeInfo" class="hint"></p>
+
+  <label class="field">Checklist
+    <select id="templateSel"></select>
+  </label>
+  <p id="topicsInfo" class="hint"></p>
+
+  <div id="pasteBox" hidden>
+    <label class="field">Transcript (txt, VTT, SRT or JSON)
+      <textarea id="pasteText" rows="8" placeholder="Priya: How do you handle month-end today?&#10;Marcus: Honestly, it's a nightmare..."></textarea>
+    </label>
+    <div class="row">
+      <input type="file" id="fileInput" accept=".txt,.vtt,.srt,.json,text/plain,application/json">
+    </div>
+    <label class="field">Interviewer name (optional)
+      <input type="text" id="interviewerName" placeholder="auto-detect">
+    </label>
+  </div>
+
+  <p id="platformHint" class="hint"></p>
+  <button id="startBtn" class="primary" type="button">Start</button>
+</section>
+
+<section id="liveView" hidden>
+  <div id="recIndicator" class="rec" hidden><span class="dot"></span><span id="recText">Recording</span></div>
+
+  <div id="nudgeCard" class="nudge quiet" aria-live="polite">
+    <div id="nudgeMsg" class="msg">Listening quietly. Nudges appear here.</div>
+    <div id="nudgeTip" class="tip"></div>
+  </div>
+
+  <div class="meter">
+    <div class="meter-head"><span>You're talking</span><span id="ratioText">0%</span></div>
+    <div class="gauge" aria-hidden="true"><div class="gauge-good"></div><div class="gauge-max" id="gaugeMax"></div><div id="gaugeFill" class="gauge-fill"></div></div>
+  </div>
+
+  <div class="meter">
+    <div class="meter-head"><span>Coverage</span><span id="coverageText">0%</span></div>
+    <ul id="coverageChips" class="chips"></ul>
+  </div>
+
+  <div id="speakerToggle" class="speaker" hidden>
+    <span>Who's speaking?</span>
+    <button id="meBtn" type="button" class="seg active">Me (M)</button>
+    <button id="themBtn" type="button" class="seg">Them (T)</button>
+  </div>
+
+  <div class="meta"><span>Elapsed <b id="elapsed">00:00</b></span><span><b id="nudgeCount">0</b> nudges</span></div>
+
+  <details><summary>Nudge history</summary><ol id="nudgeLog" class="log"></ol></details>
+  <details><summary>Live transcript</summary><ol id="transcriptList" class="log transcript"></ol></details>
+
+  <button id="stopBtn" class="danger" type="button">Stop and summarise</button>
+</section>
+
+<section id="summaryView" hidden>
+  <h2 id="sumTitle">Summary</h2>
+  <div class="kpis">
+    <div class="kpi"><b id="sumScore">0</b><span id="sumBand">score</span></div>
+    <div class="kpi"><b id="sumRatio">0%</b><span>you talked</span></div>
+    <div class="kpi"><b id="sumCoverage">0%</b><span>covered</span></div>
+    <div class="kpi"><b id="sumFollow">0/0</b><span>follow-ups</span></div>
+  </div>
+  <p id="sumCounts" class="hint"></p>
+  <h3>Coverage heatmap</h3>
+  <div id="heatmapBox" class="heatmap"></div>
+  <h3>Moments to revisit</h3>
+  <ol id="issuesList" class="log"></ol>
+  <h3>Export</h3>
+  <label class="check"><input type="checkbox" id="incTranscript"> Include the transcript</label>
+  <label class="check"><input type="checkbox" id="redactChk"> Redact emails and phone numbers</label>
+  <div class="row wrap">
+    <button type="button" data-export="html">HTML report</button>
+    <button type="button" data-export="svg">Heatmap SVG</button>
+    <button type="button" data-export="md">Markdown</button>
+    <button type="button" data-export="json">JSON</button>
+    <button type="button" data-export="card">Share card</button>
+  </div>
+  <p class="hint">Exports are generated on this device. Nothing is uploaded.</p>
+  <button id="newBtn" class="primary" type="button">New session</button>
+</section>
+
+<script type="module" src="sidepanel.js"></script>
+</body>
+</html>

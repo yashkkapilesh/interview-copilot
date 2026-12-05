@@ -1,0 +1,52 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+<v Sam>Thanks for doing this, Jordan. I'd like to understand what success looks like for the invoice automation project from your side.
+
+00:00:10.000 --> 00:00:31.000
+<v Jordan>Sure. For me success is closing the books in five days instead of nine. That's the metric the CFO watches. Right now we're at nine or ten most months.
+
+00:00:32.000 --> 00:00:37.000
+<v Sam>What makes it take nine days today?
+
+00:00:38.000 --> 00:01:05.000
+<v Jordan>Mostly waiting. AP waits on receiving, treasury waits on AP, and I wait on everyone. Last quarter we slipped to eleven days because of a bank format change, and I had to explain that to the audit committee. That was painful.
+
+00:01:06.000 --> 00:01:12.000
+<v Sam>Why was explaining it to the audit committee painful?
+
+00:01:13.000 --> 00:01:40.000
+<v Jordan>Because it looked like we don't have control of our own process. Nothing was actually wrong with the numbers, but the delay itself is a red flag for auditors.
+
+00:01:41.000 --> 00:01:52.000
+<v Sam>Are there any constraints we should know about? Like compliance rules or systems we can't touch?
+
+00:01:53.000 --> 00:02:20.000
+<v Jordan>Two big ones. We can't change the ERP configuration this year, IT has a freeze until the upgrade. And anything that touches bank data needs a security review, which takes about six weeks.
+
+00:02:21.000 --> 00:02:30.000
+<v Sam>That's helpful. What's your biggest worry about the project?
+
+00:02:31.000 --> 00:02:55.000
+<v Jordan>That we buy something and the team doesn't adopt it. We did that with an expense tool two years ago. Everyone kept using spreadsheets on the side, so we paid for two systems.
+
+00:02:56.000 --> 00:03:06.000
+<v Sam>Wouldn't a better onboarding plan fix that?
+
+00:03:07.000 --> 00:03:16.000
+<v Jordan>Maybe. It wasn't just onboarding though.
+
+00:03:17.000 --> 00:03:26.000
+<v Sam>Who has the final say on whether we go ahead, and what's the timeline you're working to?
+
+00:03:27.000 --> 00:03:55.000
+<v Jordan>The CFO signs off, but she'll follow my recommendation and the controller's. Budget is approved for this fiscal year if we decide by the end of Q2. After that it rolls into next year's planning.
+
+00:03:56.000 --> 00:04:04.000
+<v Sam>Which other teams does this depend on?
+
+00:04:05.000 --> 00:04:30.000
+<v Jordan>IT for the integration, treasury because they consume the cash position, and procurement for the vendor contract. Procurement is slow, honestly, so I'd loop them in early.
+
+00:04:31.000 --> 00:04:38.000
+<v Sam>Great. Thanks, Jordan. I'll send a summary by Friday.

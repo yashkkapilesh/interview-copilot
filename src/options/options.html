@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview Copilot settings</title>
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<main>
+<h1>Interview Copilot settings</h1>
+<p class="lead">Everything runs in your browser. Audio or text leaves this device only when you pick a cloud transcription provider, and only to that provider.</p>
+
+<section>
+  <h2>Transcription</h2>
+  <label class="field">Mode
+    <select id="provider"></select>
+  </label>
+  <p id="providerSends" class="note"></p>
+  <div class="row">
+    <button type="button" id="grantHosts">Allow access to this provider</button>
+    <button type="button" id="revokeHosts">Revoke provider access</button>
+    <span id="hostStatus" class="muted"></span>
+  </div>
+  <label class="check"><input type="checkbox" id="captureMic"> Also transcribe my microphone (labelled as me; needed for talk ratio)</label>
+  <div class="row">
+    <button type="button" id="grantMic">Allow microphone</button>
+    <span id="micStatus" class="muted"></span>
+  </div>
+  <p class="note">Chrome can only show the microphone prompt on a normal page, so grant it here once. The audio capture page and no-key mode reuse that permission.</p>
+  <div class="grid">
+    <label class="field">OpenAI model (chunked)<input id="openaiModel" type="text"></label>
+    <label class="field">OpenAI model (realtime)<input id="openaiRealtimeModel" type="text"></label>
+    <label class="field">Deepgram model<input id="deepgramModel" type="text"></label>
+    <label class="field">Language<input id="language" type="text" placeholder="en"></label>
+    <label class="field">Clip length, seconds (chunked)<input id="chunkSec" type="number" min="4" max="30"></label>
+  </div>
+  <label class="check"><input type="checkbox" id="webSpeechOnDevice"> No-key mode: ask Chrome for on-device recognition when available</label>
+</section>
+
+<section>
+  <h2>API keys (bring your own)</h2>
+  <div class="warn">
+    <strong>Keys are stored by Chrome, not encrypted by this extension.</strong>
+    Session-only storage keeps them in memory until the browser closes. "Remember" writes them to your Chrome profile on disk.
+    Keys are only ever sent to the provider they belong to, never synced, never logged. Use a key with a spending limit.
+  </div>
+  <fieldset class="radios">
+    <label><input type="radio" name="keyStorage" value="session"> Session only (recommended): forget keys when Chrome closes</label>
+    <label><input type="radio" name="keyStorage" value="local"> Remember on this device (chrome.storage.local)</label>
+  </fieldset>
+  <label class="field">OpenAI API key<input id="openaiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-..."></label>
+  <label class="field">Deepgram API key<input id="deepgramKey" type="password" autocomplete="off" spellcheck="false"></label>
+  <div class="row"><button type="button" id="clearKeys">Delete stored keys</button></div>
+</section>
+
+<section>
+  <h2>Coverage checklist</h2>
+  <label class="field">Template
+    <select id="template"></select>
+  </label>
+  <label class="check"><input type="checkbox" id="useCustomTopics"> Use my own topics instead</label>
+  <label class="field">Custom topics, one per line: <code>Topic: keyword, synonym, phrase</code>
+    <textarea id="customTopicsText" rows="8" spellcheck="false"></textarea>
+  </label>
+  <div class="row"><button type="button" id="copyTemplate">Copy the selected template into custom topics</button></div>
+  <div class="grid">
+    <label class="field">"You haven't covered X" after (minutes)<input id="coverageReminderMin" type="number" min="1" max="120"></label>
+    <label class="field">Planned length (minutes, 0 = none)<input id="plannedDurationMin" type="number" min="0" max="240"></label>
+  </div>
+</section>
+
+<section>
+  <h2>Nudges</h2>
+  <label class="field">How chatty
+    <select id="quietness">
+      <option value="quiet">Quiet: at most 2 nudges per 5 minutes</option>
+      <option value="normal">Normal: at most 4 nudges per 5 minutes</option>
+      <option value="chatty">Chatty: up to 8 per 5 minutes (practice mode)</option>
+    </select>
+  </label>
+  <div class="grid">
+    <label class="field">Talk-ratio warning above (%)<input id="talkRatioMaxPct" type="number" min="20" max="90"></label>
+    <label class="field">Demo replay speed (x)<input id="demoSpeed" type="number" min="1" max="200"></label>
+  </div>
+</section>
+
+<div class="actions">
+  <button type="button" id="save" class="primary">Save settings</button>
+  <span id="saved" class="muted" role="status"></span>
+</div>
+
+<section>
+  <h2>What goes where</h2>
+  <table>
+    <thead><tr><th>Mode</th><th>What is sent, and to whom</th></tr></thead>
+    <tbody id="privacyTable"></tbody>
+  </table>
+  <p class="note">The nudge engine, coverage checklist, summary and exports always run locally. No analytics, no telemetry, no remote code.</p>
+</section>
+</main>
+<script type="module" src="options.js"></script>
+</body>
+</html>

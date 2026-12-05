@@ -1,0 +1,17 @@
+Moderator: Thanks for joining. I'll ask you to try a few tasks with the prototype. Please think aloud, there are no wrong answers. Ready?
+Participant: Yep, ready.
+Moderator: Imagine you need to approve last week's invoices. Where would you start?
+Participant: I'd look for something like an approvals tab. I see Inbox and Payments. I'll try Inbox, I guess.
+Moderator: What do you expect to see in Inbox?
+Participant: Messages, maybe? Oh, okay, these are invoices. That's confusing, I didn't expect invoices to be called messages.
+Moderator: Tell me more about that.
+Participant: In our current tool it's called Approvals. Inbox makes me think of email. I'd never have found this if I was in a hurry.
+Moderator: Got it. Please go ahead and approve the first invoice.
+Participant: Okay, I click it, there's a green button that says Process. Is that approve? I'm not sure. I'll click it. Hmm, it says scheduled. I wanted approved, not scheduled.
+Moderator: What did you expect to happen when you clicked Process?
+Participant: I expected it to be approved and then someone in finance pays it later. Scheduled sounds like it's going to pay right now. That would scare me.
+Moderator: Isn't it pretty clear once you read the confirmation message?
+Participant: I mean, I guess, if I read it carefully.
+Moderator: How easy or difficult was that task overall?
+Participant: Medium. I got there, but the labels slowed me down.
+Moderator: Thanks. That's everything for today.

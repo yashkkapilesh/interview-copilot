@@ -1,0 +1,408 @@
+{
+  "tool": "interview-copilot",
+  "schema": 1,
+  "title": "Stakeholder: Head of Finance Ops",
+  "source": "stakeholder-interview.vtt",
+  "generatedAt": "",
+  "durationSec": 278,
+  "duration": "04:38",
+  "score": 90,
+  "band": "Strong",
+  "breakdown": [
+    {
+      "id": "talk-ratio",
+      "label": "Listening (talk ratio)",
+      "rule": "-1 per percentage point above 30%",
+      "penalty": 0,
+      "cap": 25
+    },
+    {
+      "id": "leading",
+      "label": "Neutrality: leading questions",
+      "rule": "-6 each",
+      "penalty": 6,
+      "cap": 24
+    },
+    {
+      "id": "pitch",
+      "label": "Neutrality: pitching",
+      "rule": "-6 each",
+      "penalty": 0,
+      "cap": 18
+    },
+    {
+      "id": "hypothetical",
+      "label": "Past focus: hypotheticals",
+      "rule": "-3 each",
+      "penalty": 0,
+      "cap": 12
+    },
+    {
+      "id": "stacked",
+      "label": "Craft: stacked questions",
+      "rule": "-2 each",
+      "penalty": 0,
+      "cap": 8
+    },
+    {
+      "id": "closed",
+      "label": "Craft: closed questions",
+      "rule": "-1 each beyond the first 3",
+      "penalty": 0,
+      "cap": 8
+    },
+    {
+      "id": "monologue",
+      "label": "Craft: long interviewer turns",
+      "rule": "-2 each",
+      "penalty": 0,
+      "cap": 6
+    },
+    {
+      "id": "missed-follow-up",
+      "label": "Follow-up depth: missed follow-ups",
+      "rule": "-4 each",
+      "penalty": 4,
+      "cap": 16
+    },
+    {
+      "id": "coverage",
+      "label": "Coverage: uncovered topics",
+      "rule": "-15 x share of topics not covered",
+      "penalty": 0,
+      "cap": 15
+    }
+  ],
+  "talkRatio": 0.3044776119402985,
+  "talkRatioPct": 30,
+  "words": {
+    "interviewer": 102,
+    "participant": 233
+  },
+  "questions": 8,
+  "counts": {
+    "pitch": 0,
+    "leading": 1,
+    "hypothetical": 0,
+    "closed": 1,
+    "stacked": 0,
+    "monologue": 0,
+    "ask-why": 2,
+    "missed-follow-up": 1,
+    "talk-ratio": 0,
+    "coverage": 0,
+    "wrap-up": 0
+  },
+  "nudgesShown": 2,
+  "detectionsTotal": 3,
+  "followUps": {
+    "asked": 1,
+    "missed": 1
+  },
+  "coverage": [
+    {
+      "id": "goals",
+      "label": "Goals & success metrics",
+      "keywords": [
+        "goal",
+        "objective",
+        "success",
+        "metric",
+        "kpi",
+        "okr",
+        "outcome"
+      ],
+      "covered": true,
+      "hits": 3,
+      "firstAt": 0
+    },
+    {
+      "id": "current-state",
+      "label": "Current state",
+      "keywords": [
+        "today",
+        "currently",
+        "current process",
+        "as is",
+        "right now"
+      ],
+      "covered": true,
+      "hits": 2,
+      "firstAt": 10
+    },
+    {
+      "id": "constraints",
+      "label": "Constraints",
+      "keywords": [
+        "constraint",
+        "limitation",
+        "cannot",
+        "must not",
+        "regulation",
+        "compliance",
+        "policy"
+      ],
+      "covered": true,
+      "hits": 2,
+      "firstAt": 101
+    },
+    {
+      "id": "risks",
+      "label": "Risks & concerns",
+      "keywords": [
+        "risk",
+        "concern",
+        "worry",
+        "worried",
+        "blocker",
+        "what could go wrong"
+      ],
+      "covered": true,
+      "hits": 1,
+      "firstAt": 141
+    },
+    {
+      "id": "dependencies",
+      "label": "Dependencies",
+      "keywords": [
+        "dependency",
+        "depends on",
+        "other teams",
+        "integration",
+        "upstream",
+        "downstream"
+      ],
+      "covered": true,
+      "hits": 2,
+      "firstAt": 236
+    },
+    {
+      "id": "timeline",
+      "label": "Timeline",
+      "keywords": [
+        "timeline",
+        "deadline",
+        "quarter",
+        "launch date",
+        "by when",
+        "milestone"
+      ],
+      "covered": true,
+      "hits": 2,
+      "firstAt": 38
+    },
+    {
+      "id": "decision-rights",
+      "label": "Decision rights",
+      "keywords": [
+        "decide",
+        "decision",
+        "approve",
+        "sign off",
+        "owner",
+        "accountable",
+        "raci"
+      ],
+      "covered": true,
+      "hits": 3,
+      "firstAt": 207
+    },
+    {
+      "id": "resources",
+      "label": "Budget & resources",
+      "keywords": [
+        "budget",
+        "headcount",
+        "resources",
+        "funding",
+        "capacity",
+        "cost"
+      ],
+      "covered": true,
+      "hits": 1,
+      "firstAt": 207
+    }
+  ],
+  "coveragePct": 100,
+  "heatmap": {
+    "segmentSec": 60,
+    "labels": [
+      "0-1m",
+      "1-2m",
+      "2-3m",
+      "3-4m",
+      "4-5m"
+    ],
+    "rows": [
+      {
+        "id": "goals",
+        "label": "Goals & success metrics",
+        "covered": true,
+        "cells": [
+          3,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "current-state",
+        "label": "Current state",
+        "covered": true,
+        "cells": [
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "constraints",
+        "label": "Constraints",
+        "covered": true,
+        "cells": [
+          0,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "risks",
+        "label": "Risks & concerns",
+        "covered": true,
+        "cells": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "dependencies",
+        "label": "Dependencies",
+        "covered": true,
+        "cells": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "id": "timeline",
+        "label": "Timeline",
+        "covered": true,
+        "cells": [
+          1,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "id": "decision-rights",
+        "label": "Decision rights",
+        "covered": true,
+        "cells": [
+          0,
+          0,
+          0,
+          3,
+          0
+        ]
+      },
+      {
+        "id": "resources",
+        "label": "Budget & resources",
+        "covered": true,
+        "cells": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      }
+    ],
+    "max": 3
+  },
+  "issues": [
+    {
+      "id": 2,
+      "kind": "closed",
+      "severity": "low",
+      "at": 101,
+      "turnIndex": 6,
+      "quote": "Are there any constraints we should know about?",
+      "message": "Several yes/no questions in a row. Open it up.",
+      "tip": "Start with \"how\", \"what\" or \"tell me about\" to get a story instead of a yes.",
+      "surfaced": false,
+      "label": "Closed",
+      "clock": "01:41"
+    },
+    {
+      "id": 5,
+      "kind": "missed-follow-up",
+      "severity": "medium",
+      "at": 151,
+      "turnIndex": 9,
+      "quote": "Everyone kept using spreadsheets on the side, so we paid for two systems.",
+      "term": "spreadsheets",
+      "message": "Missed follow-up on \"spreadsheets\".",
+      "tip": "Go back to it: \"You mentioned spreadsheets. What happened the last time?\"",
+      "surfaced": false,
+      "label": "Missed follow-up",
+      "clock": "02:31"
+    },
+    {
+      "id": 4,
+      "kind": "leading",
+      "severity": "high",
+      "at": 176,
+      "turnIndex": 10,
+      "quote": "Wouldn't a better onboarding plan fix that?",
+      "message": "That was leading. Ask it neutrally.",
+      "tip": "Try \"How do you feel about…?\" or \"Walk me through…\" so the answer is theirs, not yours.",
+      "surfaced": true,
+      "label": "Leading",
+      "clock": "02:56"
+    }
+  ],
+  "nudges": [
+    {
+      "id": 1,
+      "kind": "ask-why",
+      "severity": "low",
+      "at": 38,
+      "turnIndex": 3,
+      "quote": "That was painful.",
+      "term": "painful",
+      "message": "Ask why: they said \"painful\".",
+      "tip": "Try \"Tell me more about that\" or \"What happened the last time?\"",
+      "surfaced": true,
+      "label": "Ask why",
+      "clock": "00:38"
+    },
+    {
+      "id": 4,
+      "kind": "leading",
+      "severity": "high",
+      "at": 176,
+      "turnIndex": 10,
+      "quote": "Wouldn't a better onboarding plan fix that?",
+      "message": "That was leading. Ask it neutrally.",
+      "tip": "Try \"How do you feel about…?\" or \"Walk me through…\" so the answer is theirs, not yours.",
+      "surfaced": true,
+      "label": "Leading",
+      "clock": "02:56"
+    }
+  ],
+  "badge": "https://img.shields.io/badge/interview%20score-90%2F100-brightgreen"
+}

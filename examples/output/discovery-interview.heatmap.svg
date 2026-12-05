@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="344" viewBox="0 0 590 344" role="img" aria-labelledby="hm-title">
+<title id="hm-title">Coverage heatmap: 88% of topics covered</title>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Coverage heatmap</text>
+<text x="16" y="44" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Keyword hits per topic per 4-minute segment · 88% covered</text>
+<text x="232" y="70" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#64748b">0-4m</text>
+<text x="296" y="70" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#64748b">4-8m</text>
+<text x="360" y="70" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#64748b">8-12m</text>
+<text x="424" y="70" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#64748b">12-16m</text>
+<text x="488" y="70" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#64748b">16-20m</text>
+<text x="190" y="92" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#0f172a">Current workflow</text>
+<rect x="201" y="75" width="62" height="26" rx="4" fill="rgb(55,48,163)"><title>Current workflow · 0-4m: 5 hits</title></rect>
+<text x="232" y="92" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff">5</text>
+<rect x="265" y="75" width="62" height="26" rx="4" fill="rgb(135,138,213)"><title>Current workflow · 4-8m: 1 hit</title></rect>
+<text x="296" y="92" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#1e1b4b">1</text>
+<rect x="329" y="75" width="62" height="26" rx="4" fill="#f1f5f9"><title>Current workflow · 8-12m: 0 hits</title></rect>
+<rect x="393" y="75" width="62" height="26" rx="4" fill="#f1f5f9"><title>Current workflow · 12-16m: 0 hits</title></rect>
+<rect x="457" y="75" width="62" height="26" rx="4" fill="#f1f5f9"><title>Current workflow · 16-20m: 0 hits</title></rect>
+<text x="530" y="92" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">6</text>
+<text x="190" y="120" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#0f172a">Pain points</text>
+<rect x="201" y="103" width="62" height="26" rx="4" fill="rgb(108,108,196)"><title>Pain points · 0-4m: 2 hits</title></rect>
+<text x="232" y="120" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#1e1b4b">2</text>
+<rect x="265" y="103" width="62" height="26" rx="4" fill="rgb(135,138,213)"><title>Pain points · 4-8m: 1 hit</title></rect>
+<text x="296" y="120" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#1e1b4b">1</text>
+<rect x="329" y="103" width="62" height="26" rx="4" fill="rgb(108,108,196)"><title>Pain points · 8-12m: 2 hits</title></rect>
+<text x="360" y="120" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#1e1b4b">2</text>
+<rect x="393" y="103" width="62" height="26" rx="4" fill="#f1f5f9"><title>Pain points · 12-16m: 0 hits</title></rect>
+<rect x="457" y="103" width="62" height="26" rx="4" fill="#f1f5f9"><title>Pain points · 16-20m: 0 hits</title></rect>
+<text x="530" y="120" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">5</text>
+<text x="190" y="148" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#0f172a">Current workaround</text>
+<rect x="201" y="131" width="62" height="26" rx="4" fill="rgb(108,108,196)"><title>Current workaround · 0-4m: 2 hits</title></rect>
+<text x="232" y="148" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#1e1b4b">2</text>
+<rect x="265" y="131" width="62" height="26" rx="4" fill="rgb(108,108,196)"><title>Current workaround · 4-8m: 2 hits</title></rect>
+<text x="296" y="148" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#1e1b4b">2</text>
+<rect x="329" y="131" width="62" height="26" rx="4" fill="#f1f5f9"><title>Current workaround · 8-12m: 0 hits</title></rect>
+<rect x="393" y="131" width="62" height="26" rx="4" fill="rgb(135,138,213)"><title>Current workaround · 12-16m: 1 hit</title></rect>
+<text x="424" y="148" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#1e1b4b">1</text>
+<rect x="457" y="131" width="62" height="26" rx="4" fill="rgb(135,138,213)"><title>Current workaround · 16-20m: 1 hit</title></rect>
+<text x="488" y="148" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#1e1b4b">1</text>
+<text x="530" y="148" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">6</text>
+<text x="190" y="176" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#0f172a">Last time it happened</text>
+<rect x="201" y="159" width="62" height="26" rx="4" fill="rgb(108,108,196)"><title>Last time it happened · 0-4m: 2 hits</title></rect>
+<text x="232" y="176" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#1e1b4b">2</text>
+<rect x="265" y="159" width="62" height="26" rx="4" fill="rgb(108,108,196)"><title>Last time it happened · 4-8m: 2 hits</title></rect>
+<text x="296" y="176" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#1e1b4b">2</text>
+<rect x="329" y="159" width="62" height="26" rx="4" fill="#f1f5f9"><title>Last time it happened · 8-12m: 0 hits</title></rect>
+<rect x="393" y="159" width="62" height="26" rx="4" fill="#f1f5f9"><title>Last time it happened · 12-16m: 0 hits</title></rect>
+<rect x="457" y="159" width="62" height="26" rx="4" fill="#f1f5f9"><title>Last time it happened · 16-20m: 0 hits</title></rect>
+<text x="530" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">4</text>
+<text x="190" y="204" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#0f172a">Frequency &amp; impact</text>
+<rect x="201" y="187" width="62" height="26" rx="4" fill="rgb(135,138,213)"><title>Frequency &amp; impact · 0-4m: 1 hit</title></rect>
+<text x="232" y="204" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#1e1b4b">1</text>
+<rect x="265" y="187" width="62" height="26" rx="4" fill="rgb(135,138,213)"><title>Frequency &amp; impact · 4-8m: 1 hit</title></rect>
+<text x="296" y="204" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#1e1b4b">1</text>
+<rect x="329" y="187" width="62" height="26" rx="4" fill="rgb(135,138,213)"><title>Frequency &amp; impact · 8-12m: 1 hit</title></rect>
+<text x="360" y="204" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#1e1b4b">1</text>
+<rect x="393" y="187" width="62" height="26" rx="4" fill="#f1f5f9"><title>Frequency &amp; impact · 12-16m: 0 hits</title></rect>
+<rect x="457" y="187" width="62" height="26" rx="4" fill="#f1f5f9"><title>Frequency &amp; impact · 16-20m: 0 hits</title></rect>
+<text x="530" y="204" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">3</text>
+<text x="190" y="232" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#0f172a">Alternatives tried</text>
+<rect x="201" y="215" width="62" height="26" rx="4" fill="#f1f5f9"><title>Alternatives tried · 0-4m: 0 hits</title></rect>
+<rect x="265" y="215" width="62" height="26" rx="4" fill="rgb(55,48,163)"><title>Alternatives tried · 4-8m: 5 hits</title></rect>
+<text x="296" y="232" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff">5</text>
+<rect x="329" y="215" width="62" height="26" rx="4" fill="rgb(108,108,196)"><title>Alternatives tried · 8-12m: 2 hits</title></rect>
+<text x="360" y="232" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#1e1b4b">2</text>
+<rect x="393" y="215" width="62" height="26" rx="4" fill="rgb(135,138,213)"><title>Alternatives tried · 12-16m: 1 hit</title></rect>
+<text x="424" y="232" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#1e1b4b">1</text>
+<rect x="457" y="215" width="62" height="26" rx="4" fill="#f1f5f9"><title>Alternatives tried · 16-20m: 0 hits</title></rect>
+<text x="530" y="232" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">8</text>
+<text x="190" y="260" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#0f172a">Pricing &amp; budget</text>
+<rect x="201" y="243" width="62" height="26" rx="4" fill="#f1f5f9"><title>Pricing &amp; budget · 0-4m: 0 hits</title></rect>
+<rect x="265" y="243" width="62" height="26" rx="4" fill="#f1f5f9"><title>Pricing &amp; budget · 4-8m: 0 hits</title></rect>
+<rect x="329" y="243" width="62" height="26" rx="4" fill="#f1f5f9"><title>Pricing &amp; budget · 8-12m: 0 hits</title></rect>
+<rect x="393" y="243" width="62" height="26" rx="4" fill="#f1f5f9"><title>Pricing &amp; budget · 12-16m: 0 hits</title></rect>
+<rect x="457" y="243" width="62" height="26" rx="4" fill="rgb(55,48,163)"><title>Pricing &amp; budget · 16-20m: 5 hits</title></rect>
+<text x="488" y="260" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff">5</text>
+<text x="530" y="260" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">5</text>
+<text x="190" y="288" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#b91c1c">Decision process (missed)</text>
+<rect x="201" y="271" width="62" height="26" rx="4" fill="#f1f5f9"><title>Decision process · 0-4m: 0 hits</title></rect>
+<rect x="265" y="271" width="62" height="26" rx="4" fill="#f1f5f9"><title>Decision process · 4-8m: 0 hits</title></rect>
+<rect x="329" y="271" width="62" height="26" rx="4" fill="#f1f5f9"><title>Decision process · 8-12m: 0 hits</title></rect>
+<rect x="393" y="271" width="62" height="26" rx="4" fill="#f1f5f9"><title>Decision process · 12-16m: 0 hits</title></rect>
+<rect x="457" y="271" width="62" height="26" rx="4" fill="#f1f5f9"><title>Decision process · 16-20m: 0 hits</title></rect>
+<text x="530" y="288" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">0</text>
+<text x="16" y="320" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#64748b">Darker = discussed more. Red rows were never covered. Generated locally by interview-copilot.</text>
+</svg>

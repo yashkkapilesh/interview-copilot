@@ -1,0 +1,19 @@
+{
+  "turns": [
+    { "speaker": "Interviewer", "start": 0, "text": "Thanks for agreeing to talk, Elena. I'd love to understand what led Brightline to cancel last month." },
+    { "speaker": "Elena", "start": 8, "text": "Sure. Honestly, the main reason was price. When the renewal came in at almost double, my boss asked me to justify it and I couldn't." },
+    { "speaker": "Interviewer", "start": 25, "text": "What happened when you tried to justify it?" },
+    { "speaker": "Elena", "start": 30, "text": "I pulled usage numbers and only three of our eight seats were active. The rest of the team had gone back to their spreadsheets because the reports were confusing." },
+    { "speaker": "Interviewer", "start": 48, "text": "Don't you think the new dashboard would have fixed that?" },
+    { "speaker": "Elena", "start": 54, "text": "Maybe, but we never saw it. Nobody from your side reached out." },
+    { "speaker": "Interviewer", "start": 60, "text": "Okay. Did you look at other tools? Which one did you switch to?" },
+    { "speaker": "Elena", "start": 66, "text": "We moved to a cheaper tool that does less but the team actually uses it. It cost us about $200 a month instead of $900." },
+    { "speaker": "Interviewer", "start": 80, "text": "When did you decide it was time to leave?" },
+    { "speaker": "Elena", "start": 85, "text": "The final straw was the renewal email. It came with two weeks' notice and no one to call. I emailed support at help@vendor.example and called +1 415 555 0134 and got voicemail." },
+    { "speaker": "Interviewer", "start": 104, "text": "What would have changed your mind?" },
+    { "speaker": "Elena", "start": 108, "text": "A call three months earlier, a smaller plan for five seats, and someone showing my team the reports. We liked the product when it worked." },
+    { "speaker": "Interviewer", "start": 122, "text": "If we offered a five-seat plan, would you come back?" },
+    { "speaker": "Elena", "start": 128, "text": "Possibly. I'd have to talk to my boss." },
+    { "speaker": "Interviewer", "start": 133, "text": "Thank you, this was really useful." }
+  ]
+}

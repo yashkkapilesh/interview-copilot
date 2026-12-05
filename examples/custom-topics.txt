@@ -1,0 +1,7 @@
+# Custom coverage topics for a moderated usability test ("Topic: keyword, synonym, phrase")
+Task framing: imagine you need, task, try
+Findability: where would you, look for, find, start
+Labels and terminology: called, label, wording, makes me think
+Expectations: expect, expected, thought it would
+Confidence and risk: sure, scare, worried, confident
+Overall ease: easy, difficult, overall, slowed

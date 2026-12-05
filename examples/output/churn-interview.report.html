@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Churn interview (redacted)</title>
+<style>
+body{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;color:#0f172a;max-width:920px;margin:32px auto;padding:0 20px;line-height:1.5}
+h1{margin:0 0 4px;font-size:26px}h2{margin-top:32px;font-size:18px}
+.muted{color:#64748b}.kpis{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+.kpi{border:1px solid #e2e8f0;border-radius:12px;padding:12px 16px;min-width:130px}
+.kpi b{display:block;font-size:26px}.kpi span{color:#475569;font-size:13px}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e2e8f0;padding:6px 8px;text-align:left;font-size:14px}
+.num{text-align:right}.tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:12px;background:#e0e7ff;color:#3730a3}
+.tag-leading,.tag-pitch{background:#fee2e2;color:#991b1b}.tag-missed-follow-up{background:#fef3c7;color:#92400e}
+.clock{color:#64748b;font-variant-numeric:tabular-nums;font-size:12px}.tip{color:#475569;font-size:13px;margin:2px 0 10px}
+ul.issues{list-style:none;padding:0}ul.cov{columns:2;padding-left:18px}.ok{color:#166534}.miss{color:#b91c1c}
+.heatmap{overflow-x:auto;border:1px solid #e2e8f0;border-radius:12px;padding:8px}
+.transcript li{margin-bottom:6px}.transcript li.interviewer b{color:#4338ca}
+footer{margin:40px 0;color:#94a3b8;font-size:12px}
+</style>
+</head>
+<body>
+<h1>Churn interview (redacted)</h1>
+<div class="muted">02:15 · 7 interviewer questions · churn-interview.json</div>
+<div class="kpis">
+<div class="kpi"><b>81</b><span>score · Solid</span></div>
+<div class="kpi"><b>34%</b><span>you talked (target &lt; 30%)</span></div>
+<div class="kpi"><b>100%</b><span>topics covered</span></div>
+<div class="kpi"><b>0/1</b><span>signals followed up</span></div>
+<div class="kpi"><b>2</b><span>live nudges shown</span></div>
+</div>
+<p>1 leading · 0 pitching · 1 hypothetical · 1 closed · 1 stacked · 0 monologue · 1 missed follow-up</p>
+<h2>Coverage heatmap</h2>
+<div class="heatmap"><svg xmlns="http://www.w3.org/2000/svg" width="462" height="344" viewBox="0 0 462 344" role="img" aria-labelledby="hm-title">
+<title id="hm-title">Coverage heatmap: 100% of topics covered</title>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Coverage heatmap</text>
+<text x="16" y="44" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Keyword hits per topic per 1-minute segment · 100% covered</text>
+<text x="232" y="70" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#64748b">0-1m</text>
+<text x="296" y="70" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#64748b">1-2m</text>
+<text x="360" y="70" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#64748b">2-3m</text>
+<text x="190" y="92" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#0f172a">Reason for leaving</text>
+<rect x="201" y="75" width="62" height="26" rx="4" fill="rgb(81,78,180)"><title>Reason for leaving · 0-1m: 2 hits</title></rect>
+<text x="232" y="92" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff">2</text>
+<rect x="265" y="75" width="62" height="26" rx="4" fill="rgb(116,116,201)"><title>Reason for leaving · 1-2m: 1 hit</title></rect>
+<text x="296" y="92" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#1e1b4b">1</text>
+<rect x="329" y="75" width="62" height="26" rx="4" fill="#f1f5f9"><title>Reason for leaving · 2-3m: 0 hits</title></rect>
+<text x="402" y="92" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">3</text>
+<text x="190" y="120" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#0f172a">Trigger event</text>
+<rect x="201" y="103" width="62" height="26" rx="4" fill="rgb(116,116,201)"><title>Trigger event · 0-1m: 1 hit</title></rect>
+<text x="232" y="120" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#1e1b4b">1</text>
+<rect x="265" y="103" width="62" height="26" rx="4" fill="rgb(81,78,180)"><title>Trigger event · 1-2m: 2 hits</title></rect>
+<text x="296" y="120" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff">2</text>
+<rect x="329" y="103" width="62" height="26" rx="4" fill="#f1f5f9"><title>Trigger event · 2-3m: 0 hits</title></rect>
+<text x="402" y="120" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">3</text>
+<text x="190" y="148" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#0f172a">Replacement / alternative</text>
+<rect x="201" y="131" width="62" height="26" rx="4" fill="#f1f5f9"><title>Replacement / alternative · 0-1m: 0 hits</title></rect>
+<rect x="265" y="131" width="62" height="26" rx="4" fill="rgb(55,48,163)"><title>Replacement / alternative · 1-2m: 3 hits</title></rect>
+<text x="296" y="148" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff">3</text>
+<rect x="329" y="131" width="62" height="26" rx="4" fill="#f1f5f9"><title>Replacement / alternative · 2-3m: 0 hits</title></rect>
+<text x="402" y="148" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">3</text>
+<text x="190" y="176" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#0f172a">Value received</text>
+<rect x="201" y="159" width="62" height="26" rx="4" fill="#f1f5f9"><title>Value received · 0-1m: 0 hits</title></rect>
+<rect x="265" y="159" width="62" height="26" rx="4" fill="rgb(116,116,201)"><title>Value received · 1-2m: 1 hit</title></rect>
+<text x="296" y="176" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#1e1b4b">1</text>
+<rect x="329" y="159" width="62" height="26" rx="4" fill="rgb(116,116,201)"><title>Value received · 2-3m: 1 hit</title></rect>
+<text x="360" y="176" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#1e1b4b">1</text>
+<text x="402" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">2</text>
+<text x="190" y="204" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#0f172a">Pricing perception</text>
+<rect x="201" y="187" width="62" height="26" rx="4" fill="rgb(81,78,180)"><title>Pricing perception · 0-1m: 2 hits</title></rect>
+<text x="232" y="204" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff">2</text>
+<rect x="265" y="187" width="62" height="26" rx="4" fill="rgb(81,78,180)"><title>Pricing perception · 1-2m: 2 hits</title></rect>
+<text x="296" y="204" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff">2</text>
+<rect x="329" y="187" width="62" height="26" rx="4" fill="#f1f5f9"><title>Pricing perception · 2-3m: 0 hits</title></rect>
+<text x="402" y="204" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">4</text>
+<text x="190" y="232" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#0f172a">Onboarding &amp; support</text>
+<rect x="201" y="215" width="62" height="26" rx="4" fill="#f1f5f9"><title>Onboarding &amp; support · 0-1m: 0 hits</title></rect>
+<rect x="265" y="215" width="62" height="26" rx="4" fill="rgb(116,116,201)"><title>Onboarding &amp; support · 1-2m: 1 hit</title></rect>
+<text x="296" y="232" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#1e1b4b">1</text>
+<rect x="329" y="215" width="62" height="26" rx="4" fill="#f1f5f9"><title>Onboarding &amp; support · 2-3m: 0 hits</title></rect>
+<text x="402" y="232" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">1</text>
+<text x="190" y="260" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#0f172a">What would have changed it</text>
+<rect x="201" y="243" width="62" height="26" rx="4" fill="#f1f5f9"><title>What would have changed it · 0-1m: 0 hits</title></rect>
+<rect x="265" y="243" width="62" height="26" rx="4" fill="rgb(116,116,201)"><title>What would have changed it · 1-2m: 1 hit</title></rect>
+<text x="296" y="260" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#1e1b4b">1</text>
+<rect x="329" y="243" width="62" height="26" rx="4" fill="rgb(116,116,201)"><title>What would have changed it · 2-3m: 1 hit</title></rect>
+<text x="360" y="260" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#1e1b4b">1</text>
+<text x="402" y="260" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">2</text>
+<text x="190" y="288" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#0f172a">Decision process</text>
+<rect x="201" y="271" width="62" height="26" rx="4" fill="rgb(81,78,180)"><title>Decision process · 0-1m: 2 hits</title></rect>
+<text x="232" y="288" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff">2</text>
+<rect x="265" y="271" width="62" height="26" rx="4" fill="rgb(55,48,163)"><title>Decision process · 1-2m: 3 hits</title></rect>
+<text x="296" y="288" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff">3</text>
+<rect x="329" y="271" width="62" height="26" rx="4" fill="rgb(116,116,201)"><title>Decision process · 2-3m: 1 hit</title></rect>
+<text x="360" y="288" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#1e1b4b">1</text>
+<text x="402" y="288" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">6</text>
+<text x="16" y="320" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#64748b">Darker = discussed more. Red rows were never covered. Generated locally by interview-copilot.</text>
+</svg></div>
+<ul class="cov"><li class="ok">&#10003; Reason for leaving <span class="clock">first at 00:00</span></li><li class="ok">&#10003; Trigger event <span class="clock">first at 00:25</span></li><li class="ok">&#10003; Replacement / alternative <span class="clock">first at 01:00</span></li><li class="ok">&#10003; Value received <span class="clock">first at 01:48</span></li><li class="ok">&#10003; Pricing perception <span class="clock">first at 00:08</span></li><li class="ok">&#10003; Onboarding &amp; support <span class="clock">first at 01:25</span></li><li class="ok">&#10003; What would have changed it <span class="clock">first at 01:44</span></li><li class="ok">&#10003; Decision process <span class="clock">first at 00:08</span></li></ul>
+<h2>Moments to revisit</h2>
+<ul class="issues"><li><span class="tag tag-missed-follow-up">Missed follow-up</span> <span class="clock">00:30</span> <q>The rest of the team had gone back to their spreadsheets because the reports were confusing.</q><div class="tip">Go back to it: &quot;You mentioned spreadsheets. What happened the last time?&quot;</div></li><li><span class="tag tag-leading">Leading</span> <span class="clock">00:48</span> <q>Don&#39;t you think the new dashboard would have fixed that?</q><div class="tip">Try &quot;How do you feel about…?&quot; or &quot;Walk me through…&quot; so the answer is theirs, not yours.</div></li><li><span class="tag tag-closed">Closed</span> <span class="clock">01:00</span> <q>Did you look at other tools?</q><div class="tip">Start with &quot;how&quot;, &quot;what&quot; or &quot;tell me about&quot; to get a story instead of a yes.</div></li><li><span class="tag tag-stacked">Stacked</span> <span class="clock">01:00</span> <q>Okay. Did you look at other tools? Which one did you switch to?</q><div class="tip">Ask one question, then wait. Participants answer the last (or easiest) one.</div></li><li><span class="tag tag-hypothetical">Hypothetical</span> <span class="clock">02:02</span> <q>If we offered a five-seat plan, would you come back?</q><div class="tip">People are bad at predicting. Ask &quot;When did that last happen? What did you do?&quot;</div></li></ul>
+<h2>How the score was computed</h2>
+<table><thead><tr><th>Dimension</th><th>Rule</th><th class="num">Penalty</th></tr></thead><tbody><tr><td>Listening (talk ratio)</td><td>-1 per percentage point above 30%</td><td class="num">-4</td></tr><tr><td>Neutrality: leading questions</td><td>-6 each</td><td class="num">-6</td></tr><tr><td>Neutrality: pitching</td><td>-6 each</td><td class="num">0</td></tr><tr><td>Past focus: hypotheticals</td><td>-3 each</td><td class="num">-3</td></tr><tr><td>Craft: stacked questions</td><td>-2 each</td><td class="num">-2</td></tr><tr><td>Craft: closed questions</td><td>-1 each beyond the first 3</td><td class="num">0</td></tr><tr><td>Craft: long interviewer turns</td><td>-2 each</td><td class="num">0</td></tr><tr><td>Follow-up depth: missed follow-ups</td><td>-4 each</td><td class="num">-4</td></tr><tr><td>Coverage: uncovered topics</td><td>-15 x share of topics not covered</td><td class="num">0</td></tr></tbody></table>
+<p class="muted">Transcript not included in this export.</p>
+<footer>Generated locally by interview-copilot. Rules are deterministic regex/word lists; the same transcript always gives the same score. This grades interviewing habits, not the people in the interview.</footer>
+</body>
+</html>

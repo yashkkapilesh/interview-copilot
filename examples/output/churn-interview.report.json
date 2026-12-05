@@ -1,0 +1,417 @@
+{
+  "tool": "interview-copilot",
+  "schema": 1,
+  "title": "Churn interview (redacted)",
+  "source": "churn-interview.json",
+  "generatedAt": "",
+  "durationSec": 135.4,
+  "duration": "02:15",
+  "score": 81,
+  "band": "Solid",
+  "breakdown": [
+    {
+      "id": "talk-ratio",
+      "label": "Listening (talk ratio)",
+      "rule": "-1 per percentage point above 30%",
+      "penalty": 4,
+      "cap": 25
+    },
+    {
+      "id": "leading",
+      "label": "Neutrality: leading questions",
+      "rule": "-6 each",
+      "penalty": 6,
+      "cap": 24
+    },
+    {
+      "id": "pitch",
+      "label": "Neutrality: pitching",
+      "rule": "-6 each",
+      "penalty": 0,
+      "cap": 18
+    },
+    {
+      "id": "hypothetical",
+      "label": "Past focus: hypotheticals",
+      "rule": "-3 each",
+      "penalty": 3,
+      "cap": 12
+    },
+    {
+      "id": "stacked",
+      "label": "Craft: stacked questions",
+      "rule": "-2 each",
+      "penalty": 2,
+      "cap": 8
+    },
+    {
+      "id": "closed",
+      "label": "Craft: closed questions",
+      "rule": "-1 each beyond the first 3",
+      "penalty": 0,
+      "cap": 8
+    },
+    {
+      "id": "monologue",
+      "label": "Craft: long interviewer turns",
+      "rule": "-2 each",
+      "penalty": 0,
+      "cap": 6
+    },
+    {
+      "id": "missed-follow-up",
+      "label": "Follow-up depth: missed follow-ups",
+      "rule": "-4 each",
+      "penalty": 4,
+      "cap": 16
+    },
+    {
+      "id": "coverage",
+      "label": "Coverage: uncovered topics",
+      "rule": "-15 x share of topics not covered",
+      "penalty": 0,
+      "cap": 15
+    }
+  ],
+  "talkRatio": 0.34051724137931033,
+  "talkRatioPct": 34,
+  "words": {
+    "interviewer": 79,
+    "participant": 153
+  },
+  "questions": 7,
+  "counts": {
+    "pitch": 0,
+    "leading": 1,
+    "hypothetical": 1,
+    "closed": 1,
+    "stacked": 1,
+    "monologue": 0,
+    "ask-why": 1,
+    "missed-follow-up": 1,
+    "talk-ratio": 0,
+    "coverage": 0,
+    "wrap-up": 0
+  },
+  "nudgesShown": 2,
+  "detectionsTotal": 5,
+  "followUps": {
+    "asked": 0,
+    "missed": 1
+  },
+  "coverage": [
+    {
+      "id": "reason",
+      "label": "Reason for leaving",
+      "keywords": [
+        "cancel",
+        "leave",
+        "left",
+        "churn",
+        "stopped using",
+        "reason",
+        "why you"
+      ],
+      "covered": true,
+      "hits": 3,
+      "firstAt": 0
+    },
+    {
+      "id": "trigger",
+      "label": "Trigger event",
+      "keywords": [
+        "trigger",
+        "moment",
+        "final straw",
+        "when did you decide",
+        "what happened",
+        "last straw"
+      ],
+      "covered": true,
+      "hits": 3,
+      "firstAt": 25
+    },
+    {
+      "id": "replacement",
+      "label": "Replacement / alternative",
+      "keywords": [
+        "replace",
+        "switched",
+        "alternative",
+        "competitor",
+        "instead",
+        "moved to"
+      ],
+      "covered": true,
+      "hits": 3,
+      "firstAt": 60
+    },
+    {
+      "id": "value",
+      "label": "Value received",
+      "keywords": [
+        "value",
+        "useful",
+        "worked well",
+        "liked",
+        "benefit",
+        "roi"
+      ],
+      "covered": true,
+      "hits": 2,
+      "firstAt": 108
+    },
+    {
+      "id": "pricing",
+      "label": "Pricing perception",
+      "keywords": [
+        "price",
+        "pricing",
+        "cost",
+        "expensive",
+        "worth",
+        "budget",
+        "renewal"
+      ],
+      "covered": true,
+      "hits": 4,
+      "firstAt": 8
+    },
+    {
+      "id": "support",
+      "label": "Onboarding & support",
+      "keywords": [
+        "onboarding",
+        "support",
+        "help",
+        "training",
+        "setup",
+        "customer success"
+      ],
+      "covered": true,
+      "hits": 1,
+      "firstAt": 85
+    },
+    {
+      "id": "win-back",
+      "label": "What would have changed it",
+      "keywords": [
+        "would have stayed",
+        "changed your mind",
+        "could we have",
+        "different",
+        "win back",
+        "come back"
+      ],
+      "covered": true,
+      "hits": 2,
+      "firstAt": 104
+    },
+    {
+      "id": "decision-process",
+      "label": "Decision process",
+      "keywords": [
+        "decide",
+        "decision",
+        "approve",
+        "who else",
+        "sign off",
+        "boss",
+        "team"
+      ],
+      "covered": true,
+      "hits": 6,
+      "firstAt": 8
+    }
+  ],
+  "coveragePct": 100,
+  "heatmap": {
+    "segmentSec": 60,
+    "labels": [
+      "0-1m",
+      "1-2m",
+      "2-3m"
+    ],
+    "rows": [
+      {
+        "id": "reason",
+        "label": "Reason for leaving",
+        "covered": true,
+        "cells": [
+          2,
+          1,
+          0
+        ]
+      },
+      {
+        "id": "trigger",
+        "label": "Trigger event",
+        "covered": true,
+        "cells": [
+          1,
+          2,
+          0
+        ]
+      },
+      {
+        "id": "replacement",
+        "label": "Replacement / alternative",
+        "covered": true,
+        "cells": [
+          0,
+          3,
+          0
+        ]
+      },
+      {
+        "id": "value",
+        "label": "Value received",
+        "covered": true,
+        "cells": [
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "id": "pricing",
+        "label": "Pricing perception",
+        "covered": true,
+        "cells": [
+          2,
+          2,
+          0
+        ]
+      },
+      {
+        "id": "support",
+        "label": "Onboarding & support",
+        "covered": true,
+        "cells": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "id": "win-back",
+        "label": "What would have changed it",
+        "covered": true,
+        "cells": [
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "id": "decision-process",
+        "label": "Decision process",
+        "covered": true,
+        "cells": [
+          2,
+          3,
+          1
+        ]
+      }
+    ],
+    "max": 3
+  },
+  "issues": [
+    {
+      "id": 3,
+      "kind": "missed-follow-up",
+      "severity": "medium",
+      "at": 30,
+      "turnIndex": 3,
+      "quote": "The rest of the team had gone back to their spreadsheets because the reports were confusing.",
+      "term": "spreadsheets",
+      "message": "Missed follow-up on \"spreadsheets\".",
+      "tip": "Go back to it: \"You mentioned spreadsheets. What happened the last time?\"",
+      "surfaced": false,
+      "label": "Missed follow-up",
+      "clock": "00:30"
+    },
+    {
+      "id": 2,
+      "kind": "leading",
+      "severity": "high",
+      "at": 48,
+      "turnIndex": 4,
+      "quote": "Don't you think the new dashboard would have fixed that?",
+      "message": "That was leading. Ask it neutrally.",
+      "tip": "Try \"How do you feel about…?\" or \"Walk me through…\" so the answer is theirs, not yours.",
+      "surfaced": false,
+      "label": "Leading",
+      "clock": "00:48"
+    },
+    {
+      "id": 4,
+      "kind": "closed",
+      "severity": "low",
+      "at": 60,
+      "turnIndex": 6,
+      "quote": "Did you look at other tools?",
+      "message": "Several yes/no questions in a row. Open it up.",
+      "tip": "Start with \"how\", \"what\" or \"tell me about\" to get a story instead of a yes.",
+      "surfaced": false,
+      "label": "Closed",
+      "clock": "01:00"
+    },
+    {
+      "id": 5,
+      "kind": "stacked",
+      "severity": "medium",
+      "at": 60,
+      "turnIndex": 6,
+      "quote": "Okay. Did you look at other tools? Which one did you switch to?",
+      "message": "Stacked questions. Ask one at a time.",
+      "tip": "Ask one question, then wait. Participants answer the last (or easiest) one.",
+      "surfaced": false,
+      "label": "Stacked",
+      "clock": "01:00"
+    },
+    {
+      "id": 6,
+      "kind": "hypothetical",
+      "severity": "medium",
+      "at": 122,
+      "turnIndex": 12,
+      "quote": "If we offered a five-seat plan, would you come back?",
+      "message": "Hypothetical. Ask about the past instead.",
+      "tip": "People are bad at predicting. Ask \"When did that last happen? What did you do?\"",
+      "surfaced": true,
+      "label": "Hypothetical",
+      "clock": "02:02"
+    }
+  ],
+  "nudges": [
+    {
+      "id": 1,
+      "kind": "ask-why",
+      "severity": "low",
+      "at": 30,
+      "turnIndex": 3,
+      "quote": "The rest of the team had gone back to their spreadsheets because the reports were confusing.",
+      "term": "spreadsheets",
+      "message": "Ask why: they said \"spreadsheets\".",
+      "tip": "Try \"Tell me more about that\" or \"What happened the last time?\"",
+      "surfaced": true,
+      "label": "Ask why",
+      "clock": "00:30"
+    },
+    {
+      "id": 6,
+      "kind": "hypothetical",
+      "severity": "medium",
+      "at": 122,
+      "turnIndex": 12,
+      "quote": "If we offered a five-seat plan, would you come back?",
+      "message": "Hypothetical. Ask about the past instead.",
+      "tip": "People are bad at predicting. Ask \"When did that last happen? What did you do?\"",
+      "surfaced": true,
+      "label": "Hypothetical",
+      "clock": "02:02"
+    }
+  ],
+  "badge": "https://img.shields.io/badge/interview%20score-81%2F100-blue"
+}

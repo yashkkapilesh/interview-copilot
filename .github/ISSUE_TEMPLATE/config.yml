@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/yashkkapilesh/interview-copilot/security/advisories/new
+    about: Please report security issues privately.
+  - name: Questions and ideas
+    url: https://github.com/yashkkapilesh/interview-copilot/discussions
+    about: Ask questions and share how you use Interview Copilot.

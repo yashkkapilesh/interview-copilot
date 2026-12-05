@@ -1,0 +1,6 @@
+{
+  "name": "interview-copilot",
+  "description": "A quiet co-pilot for live customer and stakeholder interviews. Chrome side panel for PMs and BAs that nudges \"ask why\", \"that was leading\", \"you haven't covered pricing\", then exports a post-call coverage heatmap. Local-first, BYOK, keyless demo, offline CLI.",
+  "topics": ["product-management", "user-research", "customer-interviews", "chrome-extension", "manifest-v3", "mom-test", "business-analysis", "transcription", "coaching", "local-first", "javascript", "agent-skills"],
+  "homepage": ""
+}

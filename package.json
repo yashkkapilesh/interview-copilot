@@ -1,0 +1,54 @@
+{
+  "name": "interview-copilot",
+  "version": "0.1.0",
+  "description": "A quiet co-pilot for live customer and stakeholder interviews: Chrome side panel nudges, a coverage checklist and a post-call coverage heatmap. Plus an offline CLI.",
+  "type": "module",
+  "license": "MIT",
+  "author": "yashkkapilesh",
+  "homepage": "https://github.com/yashkkapilesh/interview-copilot#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yashkkapilesh/interview-copilot.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yashkkapilesh/interview-copilot/issues"
+  },
+  "keywords": [
+    "product-management",
+    "user-research",
+    "customer-interviews",
+    "chrome-extension",
+    "mom-test",
+    "interview",
+    "transcript",
+    "coaching"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "interview-copilot": "bin/interview-copilot-cli.mjs",
+    "interview-copilot-cli": "bin/interview-copilot-cli.mjs"
+  },
+  "exports": {
+    ".": "./src/lib/index.js"
+  },
+  "files": [
+    "bin/",
+    "src/lib/",
+    "src/data/",
+    "skill/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "lint": "node scripts/lint.mjs",
+    "check": "npm run lint && npm test",
+    "demo": "node bin/interview-copilot-cli.mjs --demo",
+    "icons": "node scripts/gen-icons.mjs",
+    "examples": "node scripts/build-examples.mjs",
+    "package": "node scripts/package.mjs"
+  }
+}

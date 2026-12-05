@@ -1,0 +1,31 @@
+name: New rule or template
+description: Propose a nudge rule, participant signal, follow-up marker or checklist template
+labels: [rule]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type
+      options: [Question rule, Participant signal, Follow-up marker, Coverage template / topic, Score change]
+    validations:
+      required: true
+  - type: textarea
+    id: should
+    attributes:
+      label: Should flag (exact example sentences)
+    validations:
+      required: true
+  - type: textarea
+    id: shouldnot
+    attributes:
+      label: Should NOT flag (near misses that must stay quiet)
+    validations:
+      required: true
+  - type: textarea
+    id: message
+    attributes:
+      label: Proposed nudge message and coaching tip
+  - type: textarea
+    id: source
+    attributes:
+      label: Rationale or source (Mom Test, JTBD, usability practice...)

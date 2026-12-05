@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Usability test with custom topics</title>
+<style>
+body{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;color:#0f172a;max-width:920px;margin:32px auto;padding:0 20px;line-height:1.5}
+h1{margin:0 0 4px;font-size:26px}h2{margin-top:32px;font-size:18px}
+.muted{color:#64748b}.kpis{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+.kpi{border:1px solid #e2e8f0;border-radius:12px;padding:12px 16px;min-width:130px}
+.kpi b{display:block;font-size:26px}.kpi span{color:#475569;font-size:13px}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e2e8f0;padding:6px 8px;text-align:left;font-size:14px}
+.num{text-align:right}.tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:12px;background:#e0e7ff;color:#3730a3}
+.tag-leading,.tag-pitch{background:#fee2e2;color:#991b1b}.tag-missed-follow-up{background:#fef3c7;color:#92400e}
+.clock{color:#64748b;font-variant-numeric:tabular-nums;font-size:12px}.tip{color:#475569;font-size:13px;margin:2px 0 10px}
+ul.issues{list-style:none;padding:0}ul.cov{columns:2;padding-left:18px}.ok{color:#166534}.miss{color:#b91c1c}
+.heatmap{overflow-x:auto;border:1px solid #e2e8f0;border-radius:12px;padding:8px}
+.transcript li{margin-bottom:6px}.transcript li.interviewer b{color:#4338ca}
+footer{margin:40px 0;color:#94a3b8;font-size:12px}
+</style>
+</head>
+<body>
+<h1>Usability test with custom topics</h1>
+<div class="muted">01:31 · 7 interviewer questions · usability-session.txt</div>
+<div class="kpis">
+<div class="kpi"><b>84</b><span>score · Solid</span></div>
+<div class="kpi"><b>40%</b><span>you talked (target &lt; 30%)</span></div>
+<div class="kpi"><b>100%</b><span>topics covered</span></div>
+<div class="kpi"><b>0/0</b><span>signals followed up</span></div>
+<div class="kpi"><b>1</b><span>live nudges shown</span></div>
+</div>
+<p>1 leading · 0 pitching · 0 hypothetical · 0 closed · 0 stacked · 0 monologue · 0 missed follow-up</p>
+<h2>Coverage heatmap</h2>
+<div class="heatmap"><svg xmlns="http://www.w3.org/2000/svg" width="398" height="288" viewBox="0 0 398 288" role="img" aria-labelledby="hm-title">
+<title id="hm-title">Coverage heatmap: 100% of topics covered</title>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Coverage heatmap</text>
+<text x="16" y="44" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Keyword hits per topic per 1-minute segment · 100% covered</text>
+<text x="232" y="70" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#64748b">0-1m</text>
+<text x="296" y="70" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#64748b">1-2m</text>
+<text x="190" y="92" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#0f172a">Task framing</text>
+<rect x="201" y="75" width="62" height="26" rx="4" fill="rgb(55,48,163)"><title>Task framing · 0-1m: 4 hits</title></rect>
+<text x="232" y="92" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff">4</text>
+<rect x="265" y="75" width="62" height="26" rx="4" fill="rgb(127,129,209)"><title>Task framing · 1-2m: 1 hit</title></rect>
+<text x="296" y="92" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#1e1b4b">1</text>
+<text x="338" y="92" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">5</text>
+<text x="190" y="120" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#0f172a">Findability</text>
+<rect x="201" y="103" width="62" height="26" rx="4" fill="rgb(74,70,175)"><title>Findability · 0-1m: 3 hits</title></rect>
+<text x="232" y="120" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff">3</text>
+<rect x="265" y="103" width="62" height="26" rx="4" fill="#f1f5f9"><title>Findability · 1-2m: 0 hits</title></rect>
+<text x="338" y="120" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">3</text>
+<text x="190" y="148" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#0f172a">Labels and terminology</text>
+<rect x="201" y="131" width="62" height="26" rx="4" fill="rgb(74,70,175)"><title>Labels and terminology · 0-1m: 3 hits</title></rect>
+<text x="232" y="148" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff">3</text>
+<rect x="265" y="131" width="62" height="26" rx="4" fill="rgb(127,129,209)"><title>Labels and terminology · 1-2m: 1 hit</title></rect>
+<text x="296" y="148" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#1e1b4b">1</text>
+<text x="338" y="148" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">4</text>
+<text x="190" y="176" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#0f172a">Expectations</text>
+<rect x="201" y="159" width="62" height="26" rx="4" fill="rgb(74,70,175)"><title>Expectations · 0-1m: 3 hits</title></rect>
+<text x="232" y="176" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff">3</text>
+<rect x="265" y="159" width="62" height="26" rx="4" fill="rgb(127,129,209)"><title>Expectations · 1-2m: 1 hit</title></rect>
+<text x="296" y="176" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#1e1b4b">1</text>
+<text x="338" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">4</text>
+<text x="190" y="204" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#0f172a">Confidence and risk</text>
+<rect x="201" y="187" width="62" height="26" rx="4" fill="rgb(127,129,209)"><title>Confidence and risk · 0-1m: 1 hit</title></rect>
+<text x="232" y="204" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#1e1b4b">1</text>
+<rect x="265" y="187" width="62" height="26" rx="4" fill="rgb(127,129,209)"><title>Confidence and risk · 1-2m: 1 hit</title></rect>
+<text x="296" y="204" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#1e1b4b">1</text>
+<text x="338" y="204" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">2</text>
+<text x="190" y="232" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#0f172a">Overall ease</text>
+<rect x="201" y="215" width="62" height="26" rx="4" fill="#f1f5f9"><title>Overall ease · 0-1m: 0 hits</title></rect>
+<rect x="265" y="215" width="62" height="26" rx="4" fill="rgb(55,48,163)"><title>Overall ease · 1-2m: 4 hits</title></rect>
+<text x="296" y="232" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff">4</text>
+<text x="338" y="232" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">4</text>
+<text x="16" y="264" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#64748b">Darker = discussed more. Red rows were never covered. Generated locally by interview-copilot.</text>
+</svg></div>
+<ul class="cov"><li class="ok">&#10003; Task framing <span class="clock">first at 00:00</span></li><li class="ok">&#10003; Findability <span class="clock">first at 00:10</span></li><li class="ok">&#10003; Labels and terminology <span class="clock">first at 00:25</span></li><li class="ok">&#10003; Expectations <span class="clock">first at 00:22</span></li><li class="ok">&#10003; Confidence and risk <span class="clock">first at 00:47</span></li><li class="ok">&#10003; Overall ease <span class="clock">first at 01:21</span></li></ul>
+<h2>Moments to revisit</h2>
+<ul class="issues"><li><span class="tag tag-leading">Leading</span> <span class="clock">01:14</span> <q>Isn&#39;t it pretty clear once you read the confirmation message?</q><div class="tip">Try &quot;How do you feel about…?&quot; or &quot;Walk me through…&quot; so the answer is theirs, not yours.</div></li></ul>
+<h2>How the score was computed</h2>
+<table><thead><tr><th>Dimension</th><th>Rule</th><th class="num">Penalty</th></tr></thead><tbody><tr><td>Listening (talk ratio)</td><td>-1 per percentage point above 30%</td><td class="num">-10</td></tr><tr><td>Neutrality: leading questions</td><td>-6 each</td><td class="num">-6</td></tr><tr><td>Neutrality: pitching</td><td>-6 each</td><td class="num">0</td></tr><tr><td>Past focus: hypotheticals</td><td>-3 each</td><td class="num">0</td></tr><tr><td>Craft: stacked questions</td><td>-2 each</td><td class="num">0</td></tr><tr><td>Craft: closed questions</td><td>-1 each beyond the first 3</td><td class="num">0</td></tr><tr><td>Craft: long interviewer turns</td><td>-2 each</td><td class="num">0</td></tr><tr><td>Follow-up depth: missed follow-ups</td><td>-4 each</td><td class="num">0</td></tr><tr><td>Coverage: uncovered topics</td><td>-15 x share of topics not covered</td><td class="num">0</td></tr></tbody></table>
+<p class="muted">Transcript not included in this export.</p>
+<footer>Generated locally by interview-copilot. Rules are deterministic regex/word lists; the same transcript always gives the same score. This grades interviewing habits, not the people in the interview.</footer>
+</body>
+</html>
